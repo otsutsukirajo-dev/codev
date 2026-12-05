@@ -1,4 +1,4 @@
-﻿
+
 // =============================================================================
 // Ouvrier — Feuille de styles principale
 // =============================================================================
@@ -24,3 +24,6 @@
 
 // Responsive
 @import './responsive';
+
+// Accents or (toujours en dernier pour primer sur le reste)
+@import './components/gold-accents';

@@ -1,8 +1,16 @@
+// ---------- Couleurs de base ----------
 $ink: #242923;
 $muted: #818780;
 $line: #e9ebe7;
 $green: #2f6d54;
 $green-dark: #214e3c;
+
+// ---------- Or (gold) — même "champagne" que la page de connexion ----------
+$gold: #c6a15b;          // or principal (bordures, traits, accents)
+$gold-light: #e4ca91;    // or clair (texte/icônes sur fond vert foncé)
+$gold-dark: #a17d39;     // or foncé (texte sur fond clair, lisible)
+$gold-soft: #fbf5e6;     // fond très léger teinté or
+$gold-gradient: linear-gradient(135deg, #e4ca91 0%, #c6a15b 55%, #a17d39 100%);
 
 :root {
   --ink: #{$ink};
@@ -10,4 +18,9 @@ $green-dark: #214e3c;
   --line: #{$line};
   --green: #{$green};
   --green-dark: #{$green-dark};
+
+  --gold: #{$gold};
+  --gold-light: #{$gold-light};
+  --gold-dark: #{$gold-dark};
+  --gold-soft: #{$gold-soft};
 }

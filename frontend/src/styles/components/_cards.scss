@@ -99,6 +99,56 @@
 
   .service-icon {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 0.625rem;
+    flex-shrink: 0;
+
+    svg, [class^="lucide-"], [class*=" lucide-"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: #fff;
+    }
+  }
+
+  .service-icon-mint   { background: #a7e3d4; color: #065f46; }
+  .service-icon-lavender { background: #c7b3f0; color: #5b21b6; }
+  .service-icon-peach  { background: #fdd6c2; color: #9c4221; }
+  .service-icon-blue   { background: #93c5fd; color: #1e40af; }
+  .service-icon-rose   { background: #f4b8c4; color: #9d174d; }
+  .service-icon-gold   { background: #fde0a2; color: #92400e; }
+
+  .service-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #242923;
+  }
+
+  .service-description {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.45;
+  }
+
+  .service-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2f6d54;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 .professional-card {
   display: flex;
   flex-direction: column;
@@ -190,6 +240,40 @@
     align-items: center;
     padding: 0.75rem 1.25rem;
     border-top: 1px solid #f3f4f6;
+    background: #fafbfa;
+
+    span {
+      font-size: 0.875rem;
+      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    button {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #2f6d54;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
 .admin-panel {
   display: flex;
   flex-direction: column;
@@ -305,39 +389,6 @@
   margin-left: auto;
   flex-shrink: 0;
 }
-    background: #fafbfa;
-
-    span {
-      font-size: 0.875rem;
-      color: #6b7280;
-      display: flex;
-      align-items: center;
-      gap: 0.375rem;
-    }
-
-    button {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #2f6d54;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.375rem;
-
-      &:hover {
-        text-decoration: underline;
-      }
-
-      &:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
-      }
-    }
-  }
-}
 
 .empty-state {
   text-align: center;
@@ -363,54 +414,5 @@
   p {
     margin: 0;
     font-size: 0.95rem;
-  }
-}
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 0.625rem;
-    flex-shrink: 0;
-
-    svg, [class^="lucide-"], [class*=" lucide-"] {
-      width: 1.25rem;
-      height: 1.25rem;
-      color: #fff;
-    }
-  }
-
-  .service-icon-mint   { background: #a7e3d4; color: #065f46; }
-  .service-icon-lavender { background: #c7b3f0; color: #5b21b6; }
-  .service-icon-peach  { background: #fdd6c2; color: #9c4221; }
-  .service-icon-blue   { background: #93c5fd; color: #1e40af; }
-  .service-icon-rose   { background: #f4b8c4; color: #9d174d; }
-  .service-icon-gold   { background: #fde0a2; color: #92400e; }
-
-  .service-title {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #242923;
-  }
-
-  .service-description {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #6b7280;
-    line-height: 1.45;
-  }
-
-  .service-link {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: #2f6d54;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 }
