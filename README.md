@@ -39,6 +39,36 @@ npm run admin:create --workspace backend
 
 Le compte client peut être créé depuis l’écran d’inscription. Les comptes professionnels sont créés par l’administration et doivent être approuvés avant leur première connexion. Lancer les tests backend avec `npm test`.
 
+## Créer l’application Android
+
+L’application Android utilise Capacitor et embarque le build du frontend. Pour que l’authentification et les données fonctionnent, l’API doit être déployée sur une adresse HTTPS accessible depuis le téléphone ou l’émulateur.
+
+1. Renseignez l’URL publique de l’API dans `frontend/.env` :
+
+   ```dotenv
+   VITE_API_BASE_URL=https://api.votre-domaine.example
+   ```
+
+2. Dans `backend/.env`, autorisez l’origine Capacitor, en conservant aussi l’origine web si nécessaire :
+
+   ```dotenv
+   CLIENT_ORIGIN=http://localhost:5173,https://localhost
+   ```
+
+   En production, la session utilise un cookie `Secure` avec `SameSite=None` pour fonctionner depuis l’application mobile. Les écritures API sont limitées aux origines configurées.
+
+3. Créez la plateforme Android une seule fois, puis ouvrez-la dans Android Studio :
+
+   ```powershell
+   npm install
+   npm run android:add
+   npm run android:open
+   ```
+
+4. Dans Android Studio, utilisez **Build > Build Bundle(s) / APK(s) > Build APK(s)**. L’APK de débogage sera dans `android/app/build/outputs/apk/debug/`.
+
+Après chaque changement du frontend, lancez `npm run android:sync` avant de reconstruire l’APK. `npm run android:apk` construit directement l’APK de débogage depuis PowerShell.
+
 ## Structure
 
 - `frontend/src/pages/` — écrans client, administration et ouvrier

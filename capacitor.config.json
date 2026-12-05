@@ -1,0 +1,8 @@
+{
+  "appId": "com.ouvrier.handicapassistance",
+  "appName": "Ouvrier",
+  "webDir": "frontend/dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

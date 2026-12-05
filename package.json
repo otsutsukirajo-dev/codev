@@ -11,10 +11,22 @@
     "dev:frontend": "npm run dev --workspace frontend",
     "dev:backend": "npm run dev --workspace backend",
     "build": "npm run build --workspace frontend",
+    "android:add": "npm run build && cap add android",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
     "test": "node --test",
     "start": "npm run start --workspace backend"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.1.0",
     "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/core": "^9.1.0"
+  },
+  "overrides": {
+    "tar": "8.1.3"
   }
 }

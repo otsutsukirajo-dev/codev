@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ouvrier</string>
+    <string name="title_activity_main">Ouvrier</string>
+    <string name="package_name">com.ouvrier.handicapassistance</string>
+    <string name="custom_url_scheme">com.ouvrier.handicapassistance</string>
+</resources>

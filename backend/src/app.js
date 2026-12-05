@@ -14,9 +14,17 @@ import { errorMiddleware } from './middlewares/error.middleware.js';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: environment.clientOrigin, credentials: true }));
+app.use(cors({ origin: environment.clientOrigins, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
+app.use('/api', (request, response, next) => {
+  if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return next();
+  if (environment.clientOrigins.includes(request.get('origin'))) return next();
+  return response.status(403).json({
+    error: 'ORIGIN_NOT_ALLOWED',
+    message: 'Cette origine n’est pas autorisée.',
+  });
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);

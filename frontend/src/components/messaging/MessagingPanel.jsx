@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, RefreshCw, Send } from 'lucide-react';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
+import { useSocket } from '../../hooks/useSocket.js';
 import { apiRequest } from '../../services/api.js';
 
 const categoryLabels = {
@@ -12,11 +13,32 @@ const categoryLabels = {
 function formatMessageDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Date inconnue';
-  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short' }).format(date);
+
+  return new Intl.DateTimeFormat('fr-FR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(date);
+}
+
+function mergeMessages(current, incoming) {
+  const items = new Map(
+    current.map((message) => [String(message.id), message]),
+  );
+
+  incoming.forEach((message) => {
+    items.set(String(message.id), message);
+  });
+
+  return Array.from(items.values()).sort((a, b) =>
+    new Date(a.created_at) - new Date(b.created_at) ||
+    String(a.id).localeCompare(String(b.id), undefined, { numeric: true }),
+  );
 }
 
 function MessagingPanel() {
   const { user } = useAuthContext();
+  const { socket, status: socketStatus } = useSocket(user?.id);
+
   const [conversations, setConversations] = useState([]);
   const [selectedConversationId, setSelectedConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -30,13 +52,15 @@ function MessagingPanel() {
 
   async function loadConversations() {
     try {
-      const conversationList = await apiRequest('/conversations');
-      setConversations(conversationList);
-      setSelectedConversationId((current) => (
-        conversationList.some((conversation) => String(conversation.id) === String(current))
+      const list = await apiRequest('/conversations');
+      setConversations(list);
+
+      setSelectedConversationId((current) =>
+        list.some((item) => String(item.id) === String(current))
           ? current
-          : conversationList[0]?.id || null
-      ));
+          : list[0]?.id || null,
+      );
+
       setError('');
     } catch (requestError) {
       setError(requestError.message);
@@ -56,12 +80,17 @@ function MessagingPanel() {
     }
 
     let active = true;
+
     async function loadMessages() {
       setIsLoadingMessages(true);
+
       try {
-        const messageList = await apiRequest(`/conversations/${selectedConversationId}/messages`);
+        const list = await apiRequest(
+          `/conversations/${selectedConversationId}/messages`,
+        );
+
         if (active) {
-          setMessages(messageList);
+          setMessages((current) => mergeMessages(current, list));
           setError('');
         }
       } catch (requestError) {
@@ -72,19 +101,70 @@ function MessagingPanel() {
     }
 
     loadMessages();
-    const intervalId = window.setInterval(loadMessages, 10_000);
+
+    const intervalId = socketStatus === 'connected'
+      ? null
+      : window.setInterval(loadMessages, 10000);
+
     return () => {
       active = false;
-      window.clearInterval(intervalId);
+      if (intervalId) window.clearInterval(intervalId);
     };
-  }, [selectedConversationId, messageRefresh]);
+  }, [selectedConversationId, messageRefresh, socketStatus]);
 
   useEffect(() => {
-    messageEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!socket || socketStatus !== 'connected' || !selectedConversationId) {
+      return undefined;
+    }
+
+    const conversationId = String(selectedConversationId);
+
+    function handleNewMessage(message) {
+      if (String(message?.conversation_id) !== conversationId) return;
+
+      setMessages((current) => mergeMessages(current, [message]));
+
+      setConversations((current) =>
+        current.map((conversation) =>
+          String(conversation.id) === conversationId
+            ? {
+                ...conversation,
+                latest_message: message.body,
+                latest_message_at: message.created_at,
+              }
+            : conversation,
+        ),
+      );
+    }
+
+    socket.on('message:new', handleNewMessage);
+
+    socket.emit('conversation:join', { conversationId }, (result) => {
+      if (!result?.ok) {
+        setError(
+          result?.error?.message || 'Impossible de rejoindre la conversation.',
+        );
+      }
+    });
+
+    return () => {
+      socket.off('message:new', handleNewMessage);
+
+      if (socket.connected) {
+        socket.emit('conversation:leave', { conversationId });
+      }
+    };
+  }, [socket, socketStatus, selectedConversationId]);
+
+  useEffect(() => {
+    messageEndRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+    });
   }, [messages]);
 
   const selectedConversation = conversations.find(
-    (conversation) => String(conversation.id) === String(selectedConversationId),
+    (item) => String(item.id) === String(selectedConversationId),
   );
 
   function retryLoading() {
@@ -94,22 +174,36 @@ function MessagingPanel() {
 
   async function sendMessage(event) {
     event.preventDefault();
+
     const body = draft.trim();
     if (!selectedConversationId || !body || isSending) return;
 
     setIsSending(true);
     setError('');
+
     try {
-      const sentMessage = await apiRequest(`/conversations/${selectedConversationId}/messages`, {
-        method: 'POST',
-        body: { body },
-      });
-      setMessages((current) => [...current, sentMessage]);
-      setConversations((current) => current.map((conversation) => (
-        String(conversation.id) === String(selectedConversationId)
-          ? { ...conversation, latest_message: sentMessage.body, latest_message_at: sentMessage.created_at }
-          : conversation
-      )));
+      const message = await apiRequest(
+        `/conversations/${selectedConversationId}/messages`,
+        {
+          method: 'POST',
+          body: { body },
+        },
+      );
+
+      setMessages((current) => mergeMessages(current, [message]));
+
+      setConversations((current) =>
+        current.map((conversation) =>
+          String(conversation.id) === String(selectedConversationId)
+            ? {
+                ...conversation,
+                latest_message: message.body,
+                latest_message_at: message.created_at,
+              }
+            : conversation,
+        ),
+      );
+
       setDraft('');
     } catch (requestError) {
       setError(requestError.message);
@@ -118,31 +212,81 @@ function MessagingPanel() {
     }
   }
 
+  const connectionLabel = socketStatus === 'connected'
+    ? 'En direct'
+    : socketStatus === 'connecting'
+      ? 'Connexion…'
+      : 'Mode actualisation';
+
   return (
     <section className="messaging-panel" aria-label="Messagerie privée">
       <aside className="messaging-sidebar">
         <div className="messaging-sidebar-heading">
-          <div><span className="section-kicker">ÉCHANGES PRIVÉS</span><h2>Conversations</h2></div>
-          <button className="messaging-refresh" onClick={retryLoading} type="button" aria-label="Actualiser les conversations">
+          <div>
+            <span className="section-kicker">ÉCHANGES PRIVÉS</span>
+            <h2>Conversations</h2>
+          </div>
+
+          <button
+            className="messaging-refresh"
+            onClick={retryLoading}
+            type="button"
+            aria-label="Actualiser les conversations"
+          >
             <RefreshCw size={16} />
           </button>
         </div>
-        {error && <p className="auth-error messaging-error" role="alert">{error}<button className="text-button" onClick={retryLoading} type="button">Réessayer</button></p>}
-        {isLoading ? <p className="messaging-state" role="status">Chargement des conversations…</p> : conversations.length ? (
+
+        {error && (
+          <p className="auth-error messaging-error" role="alert">
+            {error}
+            <button className="text-button" onClick={retryLoading} type="button">
+              Réessayer
+            </button>
+          </p>
+        )}
+
+        {isLoading ? (
+          <p className="messaging-state" role="status">
+            Chargement des conversations…
+          </p>
+        ) : conversations.length ? (
           <div className="messaging-conversation-list">
             {conversations.map((conversation) => (
               <button
-                aria-current={String(selectedConversationId) === String(conversation.id) ? 'true' : undefined}
-                className={`messaging-conversation${String(selectedConversationId) === String(conversation.id) ? ' messaging-conversation-active' : ''}`}
                 key={conversation.id}
-                onClick={() => { setMessages([]); setSelectedConversationId(conversation.id); }}
+                aria-current={
+                  String(selectedConversationId) === String(conversation.id)
+                    ? 'true'
+                    : undefined
+                }
+                className={`messaging-conversation${
+                  String(selectedConversationId) === String(conversation.id)
+                    ? ' messaging-conversation-active'
+                    : ''
+                }`}
+                onClick={() => {
+                  setMessages([]);
+                  setSelectedConversationId(conversation.id);
+                }}
                 type="button"
               >
-                <span className="messaging-avatar">{conversation.participant_name?.split(' ').map((part) => part[0]).join('').slice(0, 2) || 'OU'}</span>
+                <span className="messaging-avatar">
+                  {conversation.participant_name
+                    ?.split(' ')
+                    .map((part) => part[0])
+                    .join('')
+                    .slice(0, 2) || 'OU'}
+                </span>
+
                 <span className="messaging-conversation-copy">
                   <strong>{conversation.participant_name}</strong>
-                  <small>{categoryLabels[conversation.category] ?? conversation.category}</small>
-                  <span>{conversation.latest_message || 'Démarrer la conversation'}</span>
+                  <small>
+                    {categoryLabels[conversation.category] ?? conversation.category}
+                  </small>
+                  <span>
+                    {conversation.latest_message || 'Démarrer la conversation'}
+                  </span>
                 </span>
               </button>
             ))}
@@ -151,7 +295,9 @@ function MessagingPanel() {
           <div className="messaging-empty">
             <MessageCircle size={22} />
             <p>Aucune conversation pour le moment.</p>
-            <small>Une conversation s’ouvre quand une invitation de service est acceptée.</small>
+            <small>
+              Une conversation s’ouvre quand une invitation de service est acceptée.
+            </small>
           </div>
         )}
       </aside>
@@ -160,26 +306,76 @@ function MessagingPanel() {
         {selectedConversation ? (
           <>
             <header className="messaging-thread-heading">
-              <div><strong>{selectedConversation.participant_name}</strong><span>{categoryLabels[selectedConversation.category] ?? selectedConversation.category}</span></div>
-              <small>Demande du {formatMessageDate(selectedConversation.requested_at)}</small>
+              <div>
+                <strong>{selectedConversation.participant_name}</strong>
+                <span>
+                  {categoryLabels[selectedConversation.category] ??
+                    selectedConversation.category}
+                </span>
+              </div>
+
+              <small>
+                {formatMessageDate(selectedConversation.requested_at)}
+                {' · '}
+                {connectionLabel}
+              </small>
             </header>
+
             <div className="messaging-message-list" aria-live="polite">
-              {isLoadingMessages && !messages.length ? <p className="messaging-state" role="status">Chargement des messages…</p> : messages.length ? messages.map((message) => {
-                const ownMessage = String(message.sender_id) === String(user?.id);
-                return (
-                  <article className={`messaging-message${ownMessage ? ' messaging-message-own' : ''}`} key={message.id}>
-                    <p>{message.body}</p>
-                    <time dateTime={message.created_at}>{formatMessageDate(message.created_at)}</time>
-                  </article>
-                );
-              }) : <p className="messaging-state">Aucun message. Vous pouvez commencer la conversation.</p>}
+              {isLoadingMessages && !messages.length ? (
+                <p className="messaging-state" role="status">
+                  Chargement des messages…
+                </p>
+              ) : messages.length ? (
+                messages.map((message) => {
+                  const ownMessage =
+                    String(message.sender_id) === String(user?.id);
+
+                  return (
+                    <article
+                      className={`messaging-message${
+                        ownMessage ? ' messaging-message-own' : ''
+                      }`}
+                      key={message.id}
+                    >
+                      <p>{message.body}</p>
+                      <time dateTime={message.created_at}>
+                        {formatMessageDate(message.created_at)}
+                      </time>
+                    </article>
+                  );
+                })
+              ) : (
+                <p className="messaging-state">
+                  Aucun message. Vous pouvez commencer la conversation.
+                </p>
+              )}
+
               <span ref={messageEndRef} />
             </div>
+
             <form className="messaging-composer" onSubmit={sendMessage}>
-              <label className="sr-only" htmlFor="private-message">Votre message</label>
-              <textarea id="private-message" maxLength="4000" onChange={(event) => setDraft(event.target.value)} placeholder="Écrivez votre message…" required rows="2" value={draft} />
-              <button disabled={!draft.trim() || isSending} type="submit" aria-label="Envoyer le message">
-                <Send size={17} />{isSending ? 'Envoi…' : 'Envoyer'}
+              <label className="sr-only" htmlFor="private-message">
+                Votre message
+              </label>
+
+              <textarea
+                id="private-message"
+                maxLength="4000"
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder="Écrivez votre message…"
+                required
+                rows="2"
+                value={draft}
+              />
+
+              <button
+                disabled={!draft.trim() || isSending}
+                type="submit"
+                aria-label="Envoyer le message"
+              >
+                <Send size={17} />
+                {isSending ? 'Envoi…' : 'Envoyer'}
               </button>
             </form>
           </>
