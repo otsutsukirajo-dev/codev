@@ -1,0 +1,1 @@
+-- TODO: Add private message attachment metadata.

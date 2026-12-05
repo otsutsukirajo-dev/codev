@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS clients (
+  user_id BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  accessibility_needs TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
