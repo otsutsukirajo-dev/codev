@@ -1741,6 +1741,16 @@
   strong { color: #eff5f0; }
 }
 
+.admin-worker-create-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+
+  label { margin: 0; }
+  button { justify-self: start; }
+}
+
 .admin-signout-button { margin-top: 1rem; border-color: #5a332f; color: #f0b0a7; }
 
 @media (min-width: 641px) and (max-width: 767px) {
@@ -1779,6 +1789,7 @@
   .admin-report-grid,
   .admin-settings-grid { grid-template-columns: minmax(0, 1fr); }
   .admin-service-card { min-height: 210px; }
+  .admin-worker-create-form { grid-template-columns: minmax(0, 1fr); }
   .admin-data-table { min-width: 650px; }
   .admin-table-wrap { margin-inline: -0.15rem; width: calc(100% + 0.3rem); }
 }

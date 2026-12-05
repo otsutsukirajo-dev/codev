@@ -23,6 +23,7 @@ import {
   Settings,
   ShieldCheck,
   UsersRound,
+  UserPlus,
 } from 'lucide-react';
 import ApiStatus from '../../components/common/ApiStatus.jsx';
 import PortalSwitcher from '../../components/common/PortalSwitcher.jsx';
@@ -140,6 +141,7 @@ function AdminDashboard() {
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [updatingWorkerId, setUpdatingWorkerId] = useState(null);
+  const [isCreatingWorker, setIsCreatingWorker] = useState(false);
   const { user, signOut } = useAuthContext();
   const navigate = useNavigate();
 
@@ -196,6 +198,32 @@ function AdminDashboard() {
       setError(requestError.message);
     } finally {
       setUpdatingWorkerId(null);
+    }
+  }
+
+  async function createWorker(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setIsCreatingWorker(true);
+    setError('');
+    setNotice('');
+    try {
+      await apiRequest('/admin/workers', {
+        method: 'POST',
+        body: {
+          fullName: form.elements.fullName.value,
+          email: form.elements.email.value,
+          password: form.elements.password.value,
+          category: form.elements.category.value,
+        },
+      });
+      form.reset();
+      await loadDashboard();
+      setNotice('Le compte professionnel a été créé et attend son approbation.');
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setIsCreatingWorker(false);
     }
   }
 
@@ -500,6 +528,33 @@ function AdminDashboard() {
     if (activePage === 'professionals') {
       return (
         <>
+          <section className="admin-widget admin-worker-create-widget">
+            <div className="admin-widget-heading">
+              <div><span className="admin-widget-kicker">NOUVEAU COMPTE</span><h2>Ajouter un professionnel</h2></div>
+              <span className="admin-widget-icon"><UserPlus size={18} /></span>
+            </div>
+            <form className="admin-worker-create-form" onSubmit={createWorker}>
+              <label>Nom complet
+                <input autoComplete="name" maxLength="120" minLength="2" name="fullName" required />
+              </label>
+              <label>Adresse courriel
+                <input autoComplete="email" name="email" required type="email" />
+              </label>
+              <label>Mot de passe temporaire
+                <input autoComplete="new-password" maxLength="72" minLength="12" name="password" required type="password" />
+              </label>
+              <label>Spécialité
+                <select defaultValue="" name="category" required>
+                  <option disabled value="">Choisir une spécialité</option>
+                  {Object.entries(categoryLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                </select>
+              </label>
+              <button className="admin-outline-button" disabled={isCreatingWorker} type="submit">
+                <UserPlus size={16} />{isCreatingWorker ? 'Création…' : 'Créer le compte'}
+              </button>
+            </form>
+            <p className="admin-widget-footnote">Le nouveau compte doit être approuvé avant que le professionnel puisse se connecter.</p>
+          </section>
           <div className="admin-page-metrics">
             <article><span>Profils reçus</span><strong>{workers.length.toLocaleString('fr-FR')}</strong></article>
             <article><span>Approuvés</span><strong>{approvedWorkers.toLocaleString('fr-FR')}</strong></article>
