@@ -1,0 +1,26 @@
+﻿
+// =============================================================================
+// Tohana — Feuille de styles principale
+// =============================================================================
+
+// Base & tokens
+@use 'sass:map';
+@import './global';
+@import './variables';
+
+// Composants partagés
+@import './components/layout';
+@import './components/buttons';
+@import './components/forms';
+@import './components/auth';
+@import './components/cards';
+@import './components/modals';
+@import './components/messaging';
+
+// Dashboards par rôle
+@import './admin/admin-dashboard';
+@import './client/client-dashboard';
+@import './worker/worker-dashboard';
+
+// Responsive
+@import './responsive';

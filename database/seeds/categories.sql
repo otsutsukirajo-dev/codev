@@ -1,0 +1,1 @@
+-- TODO: Seed the supported worker categories.
