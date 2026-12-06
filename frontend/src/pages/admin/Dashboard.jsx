@@ -26,6 +26,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import ApiStatus from '../../components/common/ApiStatus.jsx';
+import PreferencesControls from '../../components/common/PreferencesControls.jsx';
 import PortalSwitcher from '../../components/common/PortalSwitcher.jsx';
 import ActivityChart from '../../components/dashboard/ActivityChart.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
@@ -829,6 +830,7 @@ function AdminDashboard() {
           <div className="topbar-actions">
             <PortalSwitcher current="admin" />
             <ApiStatus />
+            <PreferencesControls />
             <button
               className="admin-notification"
               onClick={() => openSection(pendingWorkers ? 'professionals' : 'invitations')}

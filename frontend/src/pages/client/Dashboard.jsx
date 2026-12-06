@@ -30,6 +30,7 @@ import {
   X,
 } from 'lucide-react';
 import MessagingPanel from '../../components/messaging/MessagingPanel.jsx';
+import PreferencesControls from '../../components/common/PreferencesControls.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
 import { apiRequest } from '../../services/api.js';
 
@@ -446,6 +447,7 @@ function ClientDashboard() {
               <button type="submit" aria-label="Lancer la recherche"><ArrowUpRight size={17} aria-hidden="true" /></button>
             </form>
           <div className="topbar-actions">
+              <PreferencesControls />
               <button className="icon-button notification-button client-notification-button" aria-label={`${pendingInvitationCount} invitations en attente, afficher les invitations`} onClick={() => openSection('Mes invitations')} type="button">
                 <Bell size={19} aria-hidden="true" />
                 {pendingInvitationCount > 0 && <span className="client-notification-count">{pendingInvitationCount}</span>}

@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import ApiStatus from '../../components/common/ApiStatus.jsx';
+import PreferencesControls from '../../components/common/PreferencesControls.jsx';
 import PortalSwitcher from '../../components/common/PortalSwitcher.jsx';
 import MessagingPanel from '../../components/messaging/MessagingPanel.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
@@ -202,6 +203,7 @@ function WorkerDashboard() {
           <div className="topbar-actions">
             <PortalSwitcher current="worker" />
             <ApiStatus />
+            <PreferencesControls />
             <button className="worker-notification" aria-label={`${pendingInvitations.length} invitations en attente, afficher les invitations`} onClick={() => openSection('Mes invitations')} type="button"><Bell size={19} aria-hidden="true" /><span>{pendingInvitations.length}</span></button>
             <span className="worker-profile-label">{user?.fullName?.split(' ')[0]}</span>
             <span className="avatar avatar-user worker-top-avatar">{initials}</span>
