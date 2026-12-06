@@ -115,7 +115,7 @@ function Register() {
 
       <div className="auth-security-note">
         <span className="auth-security-icon"><LockKeyhole size={16} /></span>
-        <span>Vos informations sont utilisées pour créer votre espace Ouvrier.</span>
+        <span>Vos informations sont utilisées pour créer votre espace Tohana.</span>
       </div>
       <p className="auth-switch">Vous avez déjà un compte ? <Link to="/login">Se connecter</Link></p>
     </AuthLayout>

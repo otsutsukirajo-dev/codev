@@ -22,11 +22,11 @@ Le frontend est disponible sur `http://localhost:5173`.
 
 - Espace client : `http://localhost:5173/client`
 - Espace administration : `http://localhost:5173/admin`
-- Espace ouvrier (première page) : `http://localhost:5173/worker`
+- Espace professionnel (première page) : `http://localhost:5173/worker`
 - API backend : `http://localhost:3000`
 - Vérification de l’API : `http://localhost:3000/api/health`
 
-Le sélecteur en haut de chaque espace permet de passer entre les portails client, administration et ouvrier. En développement, le frontend relaie automatiquement les requêtes `/api` vers le serveur Express. Le statut de l’API est visible dans les portails.
+Le sélecteur en haut de chaque espace permet de passer entre les portails client, administration et professionnel. En développement, le frontend relaie automatiquement les requêtes `/api` vers le serveur Express. Le statut de l’API est visible dans les portails.
 
 Le schéma PostgreSQL initial se trouve dans `database/schema.sql`. Créez une base `ouvrier`, puis appliquez le schéma avec votre outil PostgreSQL avant d’ajouter les fonctionnalités qui nécessitent les données.
 
@@ -73,7 +73,7 @@ Après chaque changement du frontend, lancez `npm run android:sync` avant de rec
 
 ## Structure
 
-- `frontend/src/pages/` — écrans client, administration et ouvrier
+- `frontend/src/pages/` — écrans client, administration et professionnel
 - `frontend/src/components/common/` — composants partagés entre les portails
 - `frontend/src/routes/` — définition des routes frontend
 - `frontend/src/services/` — appels à l’API backend

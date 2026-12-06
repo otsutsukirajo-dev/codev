@@ -162,7 +162,7 @@ textarea:focus {
     0 3px 12px rgb(16 42 36 / 3%);
 }
 
-// ---------- Coque des dashboards (admin, client, ouvrier) ----------
+// ---------- Coque des dashboards (admin, client, professionnel) ----------
 @each $shell in ('.admin-shell', '.client-shell', '.worker-shell') {
   #{$shell} {
     // Menu latéral (fond vert foncé) : traits et icônes dorés

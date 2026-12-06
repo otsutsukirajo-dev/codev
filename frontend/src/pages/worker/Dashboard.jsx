@@ -147,9 +147,9 @@ function WorkerDashboard() {
     <div className="app-shell worker-shell">
       <a className="skip-link" href="#worker-main">Aller au contenu principal</a>
       <aside ref={menuRef} id="app-navigation" className={`sidebar worker-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
-        <a className="brand" href="#worker-main" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
+        <a className="brand" href="#worker-main" onClick={() => openSection('Accueil')} aria-label="Tohana, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
-          <span>Ouvrier<span className="brand-period">.</span></span>
+          <span>Tohana<span className="brand-period">.</span></span>
         </a>
         <div className="side-label">{mg ? "TOERAN’NY MATIHANINA" : "ESPACE PROFESSIONNEL"}</div>
         <nav className="nav-list" aria-label="Menu professionnel">
@@ -277,7 +277,7 @@ function WorkerDashboard() {
 
               <section className="worker-service-strip" aria-label="Vos services">
                 <span className="worker-service-strip-icon"><HeartHandshake size={20} /></span>
-                <div><strong>Un accompagnement de qualité change tout.</strong><span>Merci de faire partie de la communauté Ouvrier.</span></div>
+                <div><strong>Un accompagnement de qualité change tout.</strong><span>Merci de faire partie de la communauté Tohana.</span></div>
                 <button className="text-button" onClick={() => openSection('Mon planning')}>Mon planning <ArrowRight size={14} /></button>
               </section>
             </>
@@ -322,7 +322,7 @@ function WorkerDashboard() {
             <MessagingPanel />
           )}
 
-          <footer className="page-footer worker-footer"><span>© {new Date().getFullYear()} Ouvrier</span><span>Professionnels engagés, société inclusive <HeartHandshake size={14} /></span></footer>
+          <footer className="page-footer worker-footer"><span>© {new Date().getFullYear()} Tohana</span><span>Professionnels engagés, société inclusive <HeartHandshake size={14} /></span></footer>
         </div>
       </main>
     </div>

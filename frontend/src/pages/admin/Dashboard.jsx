@@ -784,9 +784,9 @@ function AdminDashboard() {
     <div className="app-shell admin-shell">
       <a className="skip-link" href="#admin-main">Aller au contenu principal</a>
       <aside ref={menuRef} id="app-navigation" className={`sidebar admin-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
-        <button className="brand admin-brand-button" onClick={() => openSection('dashboard')} type="button" aria-label="Ouvrier, accueil">
+        <button className="brand admin-brand-button" onClick={() => openSection('dashboard')} type="button" aria-label="Tohana, accueil">
           <span className="brand-mark"><HeartHandshake size={25} strokeWidth={2.2} /></span>
-          <span>Ouvrier<span className="brand-period">.</span><small>Ensemble, sans limite</small></span>
+          <span>Tohana<span className="brand-period">.</span><small>Ensemble, sans limite</small></span>
         </button>
         <nav className="nav-list" aria-label={mg ? 'Menu fitantanana' : 'Menu d’administration'}>
           {adminNavigation.map(({ id, label, Icon }) => {
@@ -821,7 +821,7 @@ function AdminDashboard() {
           <strong>Une société inclusive commence par vous !</strong>
           <button onClick={() => openSection('dashboard')} type="button">Ensemble <ArrowRight size={14} /></button>
         </div>
-        <div className="admin-sidebar-copyright">© {new Date().getFullYear()} Ouvrier</div>
+        <div className="admin-sidebar-copyright">© {new Date().getFullYear()} Tohana</div>
       </aside>
       {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={closeMenu} />}
 
@@ -884,7 +884,7 @@ function AdminDashboard() {
             </>
           )}
           <footer className="admin-footer">
-            <span>© {new Date().getFullYear()} Ouvrier</span>
+            <span>© {new Date().getFullYear()} Tohana</span>
             <span><span className="admin-online-dot" /> Console consultée · {new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date())}</span>
           </footer>
         </div>
