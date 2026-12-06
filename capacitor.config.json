@@ -3,6 +3,6 @@
   "appName": "Ouvrier",
   "webDir": "frontend/dist",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "http"
   }
 }
