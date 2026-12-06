@@ -6,6 +6,8 @@ import './styles/main.scss';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <PreferencesProvider>
+      <App />
+    </PreferencesProvider>
   </React.StrictMode>,
 );
