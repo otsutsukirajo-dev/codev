@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -44,6 +44,8 @@ function WorkerDashboard() {
   const [requests, setRequests] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const [error, setError] = useState('');
   const [pendingAction, setPendingAction] = useState('');
   const { user, signOut } = useAuthContext();
@@ -95,9 +97,35 @@ function WorkerDashboard() {
     }
   }
 
+  function closeMenu() {
+    if (isMenuOpen) menuButtonRef.current?.focus();
+    setIsMenuOpen(false);
+  }
+
+  function openMenu() {
+    setIsMenuOpen(true);
+    requestAnimationFrame(() => {
+      menuRef.current?.querySelector('button, a')?.focus();
+    });
+  }
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    function handleMenuKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleMenuKeyDown);
+    return () => document.removeEventListener('keydown', handleMenuKeyDown);
+  }, [isMenuOpen]);
+
   function openSection(section) {
     setActiveSection(section);
-    setIsMenuOpen(false);
+    closeMenu();
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     window.scrollTo({ top: 0, behavior });
   }
@@ -114,7 +142,7 @@ function WorkerDashboard() {
   return (
     <div className="app-shell worker-shell">
       <a className="skip-link" href="#worker-main">Aller au contenu principal</a>
-      <aside className={`sidebar worker-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar worker-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
         <a className="brand" href="#worker-main" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span></span>
@@ -155,16 +183,26 @@ function WorkerDashboard() {
           </button>
         </div>
       </aside>
-      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={() => setIsMenuOpen(false)} />}
+      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={closeMenu} />}
 
       <main className="main-content worker-main" id="worker-main">
         <header className="topbar">
-          <button className="mobile-menu-button icon-button" aria-label="Ouvrir le menu" onClick={() => setIsMenuOpen(true)}><Menu size={21} /></button>
+          <button
+            className="mobile-menu-button icon-button"
+            aria-label="Ouvrir le menu de navigation"
+            aria-expanded={isMenuOpen}
+            aria-controls="app-navigation"
+            ref={menuButtonRef}
+            onClick={openMenu}
+            type="button"
+          >
+            <Menu size={21} aria-hidden="true" />
+          </button>
           <div className="breadcrumb"><span>Mon espace</span><span className="breadcrumb-slash">/</span><strong>{activeSection}</strong></div>
           <div className="topbar-actions">
             <PortalSwitcher current="worker" />
             <ApiStatus />
-            <button className="worker-notification" aria-label={`${pendingInvitations.length} invitations en attente, afficher les invitations`} onClick={() => openSection('Mes invitations')} type="button"><Bell size={19} /><span>{pendingInvitations.length}</span></button>
+            <button className="worker-notification" aria-label={`${pendingInvitations.length} invitations en attente, afficher les invitations`} onClick={() => openSection('Mes invitations')} type="button"><Bell size={19} aria-hidden="true" /><span>{pendingInvitations.length}</span></button>
             <span className="worker-profile-label">{user?.fullName?.split(' ')[0]}</span>
             <span className="avatar avatar-user worker-top-avatar">{initials}</span>
           </div>
@@ -210,8 +248,8 @@ function WorkerDashboard() {
                       <div className="worker-invitation-copy"><strong>{invitation.client_name}</strong><span>{categoryLabels[invitation.category] ?? invitation.category} · {invitation.location ?? 'Lieu à préciser'}</span><small>{new Date(invitation.requested_at).toLocaleString('fr-FR')}</small></div>
                       <span className="worker-status worker-status-pending">En attente</span>
                       <div className="worker-row-actions">
-                        <button className="worker-accept-button" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'accepted')}><Check size={14} /> Accepter</button>
-                        <button className="worker-decline-button" aria-label="Refuser l’invitation" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'declined')}><X size={15} /></button>
+                        <button className="worker-accept-button" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'accepted')}><Check size={14} aria-hidden="true" /> Accepter</button>
+                        <button className="worker-decline-button" aria-label="Refuser l’invitation" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'declined')}><X size={15} aria-hidden="true" /></button>
                       </div>
                     </article>
                   )) : <div className="worker-empty-state"><Send size={23} /><p>{isLoading ? 'Chargement des invitations…' : 'Aucune invitation en attente pour le moment.'}</p></div>}
@@ -246,7 +284,7 @@ function WorkerDashboard() {
                   <span className="worker-list-icon"><BriefcaseBusiness size={17} /></span>
                   <div className="worker-invitation-copy"><strong>{categoryLabels[invitation.category] ?? invitation.category} · {invitation.client_name}</strong><span>{new Date(invitation.requested_at).toLocaleString('fr-FR')} · {invitation.location ?? 'Lieu non précisé'}</span><small>{invitation.description}</small></div>
                   <span className={`worker-status worker-status-${invitation.status}`}>{statusLabels[invitation.status] ?? invitation.status}</span>
-                  {invitation.status === 'pending' && <div className="worker-row-actions"><button className="worker-accept-button" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'accepted')}><Check size={14} /> Accepter</button><button className="worker-decline-button" aria-label="Refuser l’invitation" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'declined')}><X size={15} /></button></div>}
+                  {invitation.status === 'pending' && <div className="worker-row-actions"><button className="worker-accept-button" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'accepted')}><Check size={14} aria-hidden="true" /> Accepter</button><button className="worker-decline-button" aria-label="Refuser l’invitation" disabled={pendingAction === invitation.id} onClick={() => respondToInvitation(invitation.id, 'declined')}><X size={15} aria-hidden="true" /></button></div>}
                 </article>
               )) : <div className="worker-empty-state"><Send size={23} /><p>Aucune invitation reçue pour le moment.</p></div>}
             </section>

@@ -84,7 +84,7 @@ function Login() {
               onClick={() => setIsPasswordVisible((visible) => !visible)}
               type="button"
             >
-              {isPasswordVisible ? <EyeOff size={18} /> : <Eye size={18} />}
+              {isPasswordVisible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
             </button>
           </div>
         </div>

@@ -129,6 +129,8 @@ function ClientDashboard() {
   const [notice, setNotice] = useState('');
   const [activeTip, setActiveTip] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const modalRef = useRef(null);
   const { user, signOut } = useAuthContext();
   const navigate = useNavigate();
@@ -164,20 +166,30 @@ function ClientDashboard() {
     const previousFocus = document.activeElement;
     const modal = modalRef.current;
     const focusableElements = modal?.querySelectorAll('button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])');
-    const firstFocusable = focusableElements?.[0];
-    const lastFocusable = focusableElements?.[focusableElements.length - 1];
-    firstFocusable?.focus();
+    focusableElements?.[0]?.focus();
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
         setIsRequestOpen(false);
-      } else if (event.key === 'Tab' && focusableElements?.length) {
-        if (event.shiftKey && document.activeElement === firstFocusable) {
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const currentFocusable = modal?.querySelectorAll(
+          'button, input, select, textarea, [href], [tabindex]:not([tabindex="-1"])'
+        );
+
+        const first = currentFocusable?.[0];
+        const last = currentFocusable?.[currentFocusable.length - 1];
+
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
-          lastFocusable.focus();
-        } else if (!event.shiftKey && document.activeElement === lastFocusable) {
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
           event.preventDefault();
-          firstFocusable.focus();
+          first.focus();
         }
       }
     }
@@ -188,6 +200,12 @@ function ClientDashboard() {
       previousFocus?.focus?.();
     };
   }, [isRequestOpen]);
+
+  useEffect(() => {
+    if (isRequestOpen && requestSent) {
+      modalRef.current?.querySelector('#request-title')?.focus();
+    }
+  }, [isRequestOpen, requestSent]);
 
   const normalizedSearch = search.trim().toLocaleLowerCase('fr-FR');
   const visibleServices = services.filter((service) => !normalizedSearch
@@ -249,9 +267,35 @@ function ClientDashboard() {
     })
     .sort((left, right) => new Date(right.created_at ?? right.requested_at) - new Date(left.created_at ?? left.requested_at));
 
+  function closeMenu() {
+    if (isMenuOpen) menuButtonRef.current?.focus();
+    setIsMenuOpen(false);
+  }
+
+  function openMenu() {
+    setIsMenuOpen(true);
+    requestAnimationFrame(() => {
+      menuRef.current?.querySelector('button, a')?.focus();
+    });
+  }
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    function handleMenuKeyDown(event) {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleMenuKeyDown);
+    return () => document.removeEventListener('keydown', handleMenuKeyDown);
+  }, [isMenuOpen]);
+
   function openSection(section) {
     setActiveNav(section);
-    setIsMenuOpen(false);
+    closeMenu();
     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
 
@@ -339,7 +383,7 @@ function ClientDashboard() {
   return (
     <div className={`app-shell client-shell ${reduceMotion ? 'client-reduced-motion' : ''}`}>
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
-      <aside className={`sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
         <a className="brand" href="#main-content" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span></span>
@@ -380,20 +424,30 @@ function ClientDashboard() {
         </div>
       </aside>
 
-      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={() => setIsMenuOpen(false)} />}
+      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={closeMenu} />}
 
       <main className="main-content" id="main-content">
         <header className="topbar">
-          <button className="mobile-menu-button icon-button" aria-label="Ouvrir le menu" onClick={() => setIsMenuOpen(true)}><Menu size={21} /></button>
+          <button
+            className="mobile-menu-button icon-button"
+            aria-label="Ouvrir le menu de navigation"
+            aria-expanded={isMenuOpen}
+            aria-controls="app-navigation"
+            ref={menuButtonRef}
+            onClick={openMenu}
+            type="button"
+          >
+            <Menu size={21} aria-hidden="true" />
+          </button>
             <form className="client-searchbar" role="search" onSubmit={handleProfessionalSearch}>
               <Search size={18} aria-hidden="true" />
               <label className="sr-only" htmlFor="client-search">Rechercher un service ou un professionnel</label>
               <input id="client-search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Rechercher un service, un professionnel…" />
-              <button type="submit" aria-label="Lancer la recherche"><ArrowUpRight size={17} /></button>
+              <button type="submit" aria-label="Lancer la recherche"><ArrowUpRight size={17} aria-hidden="true" /></button>
             </form>
           <div className="topbar-actions">
               <button className="icon-button notification-button client-notification-button" aria-label={`${pendingInvitationCount} invitations en attente, afficher les invitations`} onClick={() => openSection('Mes invitations')} type="button">
-                <Bell size={19} />
+                <Bell size={19} aria-hidden="true" />
                 {pendingInvitationCount > 0 && <span className="client-notification-count">{pendingInvitationCount}</span>}
               </button>
               <button className="client-top-profile" onClick={() => openSection('Profil')} type="button" aria-label={`Afficher le profil de ${user?.fullName ?? 'votre compte'}`}>
@@ -886,7 +940,7 @@ function ClientDashboard() {
               <div className="success-state">
                 <span className="success-icon"><Check size={27} /></span>
                 <span className="section-kicker">DEMANDE ENREGISTRÉE</span>
-                <h2 id="request-title">C’est noté, {user?.fullName?.split(' ')[0]}.</h2>
+                <h2 id="request-title" tabIndex={-1}>C’est noté, {user?.fullName?.split(' ')[0]}.</h2>
                 <p>Votre demande est enregistrée. Vous pouvez maintenant inviter un professionnel disponible.</p>
                 <button className="button button-primary" onClick={() => setIsRequestOpen(false)}>Terminer</button>
               </div>

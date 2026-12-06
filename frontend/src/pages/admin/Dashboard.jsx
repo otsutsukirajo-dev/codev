@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -140,6 +140,8 @@ function AdminDashboard() {
   const [notice, setNotice] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const [updatingWorkerId, setUpdatingWorkerId] = useState(null);
   const [isCreatingWorker, setIsCreatingWorker] = useState(false);
   const { user, signOut } = useAuthContext();
@@ -226,6 +228,31 @@ function AdminDashboard() {
       setIsCreatingWorker(false);
     }
   }
+
+  function closeMenu() {
+    setIsMenuOpen(false);
+    menuButtonRef.current?.focus();
+  }
+
+  function openMenu() {
+    setIsMenuOpen(true);
+    requestAnimationFrame(() => {
+      menuRef.current?.querySelector('button, a')?.focus();
+    });
+  }
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    function handleMenuKeyDown(event) {
+      if (event.key === 'Escape') {
+        closeMenu();
+      }
+    }
+
+    document.addEventListener('keydown', handleMenuKeyDown);
+    return () => document.removeEventListener('keydown', handleMenuKeyDown);
+  }, [isMenuOpen]);
 
   function openSection(id) {
     setActivePage(id);
@@ -740,7 +767,7 @@ function AdminDashboard() {
   return (
     <div className="app-shell admin-shell">
       <a className="skip-link" href="#admin-main">Aller au contenu principal</a>
-      <aside className={`sidebar admin-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar admin-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
         <button className="brand admin-brand-button" onClick={() => openSection('dashboard')} type="button" aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={25} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span><small>Ensemble, sans limite</small></span>
@@ -779,11 +806,21 @@ function AdminDashboard() {
         </div>
         <div className="admin-sidebar-copyright">© {new Date().getFullYear()} Ouvrier</div>
       </aside>
-      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={() => setIsMenuOpen(false)} />}
+      {isMenuOpen && <button className="mobile-backdrop" aria-label="Fermer le menu" onClick={closeMenu} />}
 
       <main className="main-content admin-main" id="admin-main">
         <header className="topbar">
-          <button className="mobile-menu-button icon-button" aria-label="Ouvrir le menu" onClick={() => setIsMenuOpen(true)} type="button"><Menu size={21} /></button>
+          <button
+            className="mobile-menu-button icon-button"
+            aria-label="Ouvrir le menu de navigation"
+            aria-expanded={isMenuOpen}
+            aria-controls="app-navigation"
+            ref={menuButtonRef}
+            onClick={openMenu}
+            type="button"
+          >
+            <Menu size={21} aria-hidden="true" />
+          </button>
           <label className="admin-search">
             <Search size={17} aria-hidden="true" />
             <span className="sr-only">Rechercher dans la section</span>
