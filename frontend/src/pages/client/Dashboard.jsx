@@ -388,9 +388,9 @@ function ClientDashboard() {
     <div className={`app-shell client-shell ${reduceMotion ? 'client-reduced-motion' : ''}`}>
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
       <aside ref={menuRef} id="app-navigation" className={`sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
-        <a className="brand" href="#main-content" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
+        <a className="brand" href="#main-content" onClick={() => openSection('Accueil')} aria-label="Tohana, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
-          <span>Ouvrier<span className="brand-period">.</span></span>
+          <span>Tohana<span className="brand-period">.</span></span>
         </a>
 
         <div className="side-label">{mg ? "NY TOERAKO" : "VOTRE ESPACE"}</div>
@@ -427,7 +427,7 @@ function ClientDashboard() {
         </div>
 
         <div className="sidebar-bottom">
-          <span>© {today.getFullYear()} Ouvrier</span>
+          <span>© {today.getFullYear()} Tohana</span>
         </div>
       </aside>
 
@@ -899,7 +899,7 @@ function ClientDashboard() {
               <section className="client-content-panel client-profile-page">
                 <div className="client-profile-details">
                   <span className="client-profile-large-avatar">{user?.fullName?.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span>
-                  <div><h2>{user?.fullName}</h2><p>{mg ? 'Kaontin’ny mpanjifa Ouvrier' : 'Compte client Ouvrier'}</p></div>
+                  <div><h2>{user?.fullName}</h2><p>{mg ? 'Kaontin’ny mpanjifa Tohana' : 'Compte client Tohana'}</p></div>
                 </div>
                 <dl className="client-profile-fields">
                   <div><dt>Nom complet</dt><dd>{user?.fullName || 'Non renseigné'}</dd></div>
@@ -934,7 +934,7 @@ function ClientDashboard() {
           )}
 
           <footer className="page-footer client-page-footer">
-            <span>© {today.getFullYear()} Ouvrier</span>
+            <span>© {today.getFullYear()} Tohana</span>
             <span>Un accompagnement qui vous ressemble <HeartHandshake size={14} aria-hidden="true" /></span>
           </footer>
         </div>

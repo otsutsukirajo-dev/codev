@@ -10,7 +10,7 @@ function PortalSwitcher({ current }) {
         Admin
       </NavLink>
       <NavLink to="/worker" className={current === 'worker' ? 'portal-link portal-link-active' : 'portal-link'}>
-        Ouvrier
+        Tohana
       </NavLink>
     </nav>
   );

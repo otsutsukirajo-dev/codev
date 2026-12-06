@@ -2,12 +2,12 @@
 // Accents or (gold) — à importer EN DERNIER dans main.scss
 // -----------------------------------------------------------------------------
 // Tout l'or du site est ici : pour l'enlever, supprime simplement l'import.
-// Pour changer la teinte, modifie $gold / $gold-light / $gold-dark dans variables.scss.
+// Pour changer la teinte, modifie var(--gold) / var(--gold-light) / var(--gold-dark) dans variables.scss.
 // =============================================================================
 
 // ---------- Petites touches globales ----------
 ::selection {
-  background: rgb(198 161 91 / 30%);
+  background: rgb(var(--gold-rgb) / 30%);
   color: inherit;
 }
 
@@ -16,36 +16,36 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline-color: rgb(198 161 91 / 70%);
+  outline-color: rgb(var(--gold-rgb) / 70%);
 }
 
 // Champs de formulaire : le focus passe à l'or
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: $gold;
-  box-shadow: 0 0 0 3px rgb(198 161 91 / 18%);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(var(--gold-rgb) / 18%);
 }
 
 // ---------- Boutons ----------
 .button-primary {
-  box-shadow: inset 0 -2px 0 rgb(198 161 91 / 55%);
+  box-shadow: inset 0 -2px 0 rgb(var(--gold-rgb) / 55%);
 
   &:hover:not(:disabled) {
-    border-color: $gold;
+    border-color: var(--gold);
   }
 }
 
 // Nouveau bouton doré (à utiliser en plus de .button) : <button class="button button-gold">
 .button-gold {
-  background: $gold-gradient;
-  border-color: $gold-dark;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+  border-color: var(--gold-dark);
   color: #2b2008;
-  box-shadow: 0 4px 12px rgb(198 161 91 / 30%);
+  box-shadow: 0 4px 12px rgb(var(--gold-rgb) / 30%);
 
   &:hover:not(:disabled) {
-    background: $gold-gradient;
-    border-color: $gold-dark;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+    border-color: var(--gold-dark);
     filter: brightness(1.06);
   }
 }
@@ -54,31 +54,31 @@ textarea:focus {
 .admin-hero-button,
 .worker-hero-button,
 .client-hero .client-hero-button {
-  background: $gold-gradient;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
   color: #2b2008;
-  box-shadow: 0 6px 16px rgb(198 161 91 / 30%);
+  box-shadow: 0 6px 16px rgb(var(--gold-rgb) / 30%);
   transition: filter 150ms ease, transform 150ms ease;
 
   &:hover {
-    background: $gold-gradient;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
     filter: brightness(1.07);
     transform: translateY(-1px);
   }
 }
 
 .filter-chip.filter-chip-active {
-  box-shadow: 0 0 0 2px rgb(198 161 91 / 40%);
+  box-shadow: 0 0 0 2px rgb(var(--gold-rgb) / 40%);
 }
 
 // ---------- Petits titres (kickers) et pastilles ----------
 .section-kicker,
 .auth-kicker {
-  color: $gold-dark;
+  color: var(--gold-dark);
 }
 
 .eyebrow-dot {
-  background: $gold;
-  box-shadow: 0 0 0 3px rgb(198 161 91 / 22%);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgb(var(--gold-rgb) / 22%);
 }
 
 // ---------- Cartes : survol doré ----------
@@ -91,23 +91,23 @@ textarea:focus {
   transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 
   &:hover {
-    border-color: $gold;
-    box-shadow: 0 10px 24px -12px rgb(198 161 91 / 55%);
+    border-color: var(--gold);
+    box-shadow: 0 10px 24px -12px rgb(var(--gold-rgb) / 55%);
   }
 }
 
 .admin-panel,
 .messaging-panel {
-  border-top: 2px solid $gold;
+  border-top: 2px solid var(--gold);
 }
 
 // Étoiles / notes
 .professional-card .rating {
-  color: $gold-dark;
+  color: var(--gold-dark);
 
   svg, [class^="lucide-"], [class*=" lucide-"] {
-    color: $gold;
-    fill: $gold;
+    color: var(--gold);
+    fill: var(--gold);
   }
 }
 
@@ -116,48 +116,48 @@ textarea:focus {
 .client-shell .stat-icon-peach,
 .worker-stat-orange,
 .admin-stat-card.admin-stat-orange .admin-stat-icon {
-  background: linear-gradient(145deg, $gold-light, $gold-dark);
+  background: linear-gradient(145deg, var(--gold-light), var(--gold-dark));
   color: #fff;
 }
 
 .stat-card-note .stat-icon,
 .service-icon-gold {
-  background: $gold-soft;
-  color: $gold-dark;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
 }
 
 .avatar-gold {
-  background: $gold-soft;
-  color: $gold-dark;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
 }
 
 // ---------- Modals ----------
 .request-modal {
   box-shadow:
-    inset 0 3px 0 $gold,
+    inset 0 3px 0 var(--gold),
     0 20px 25px -5px rgb(0 0 0 / 15%),
     0 10px 10px -5px rgb(0 0 0 / 5%);
 }
 
 // ---------- Messagerie ----------
 .messaging-message-own {
-  border-color: rgb(198 161 91 / 50%);
-  background: $gold-soft;
+  border-color: rgb(var(--gold-rgb) / 50%);
+  background: var(--gold-soft);
 }
 
 .messaging-avatar {
-  box-shadow: 0 0 0 2px rgb(198 161 91 / 45%);
+  box-shadow: 0 0 0 2px rgb(var(--gold-rgb) / 45%);
 }
 
 // ---------- Pied de page ----------
 .page-footer {
-  border-top-color: rgb(198 161 91 / 35%);
+  border-top-color: rgb(var(--gold-rgb) / 35%);
 }
 
 // ---------- Connexion / inscription ----------
 .auth-card {
   box-shadow:
-    inset 0 3px 0 $gold,
+    inset 0 3px 0 var(--gold),
     0 25px 70px rgb(16 42 36 / 7%),
     0 3px 12px rgb(16 42 36 / 3%);
 }
@@ -167,38 +167,38 @@ textarea:focus {
   #{$shell} {
     // Menu latéral (fond vert foncé) : traits et icônes dorés
     .sidebar {
-      border-right-color: rgb(198 161 91 / 22%);
+      border-right-color: rgb(var(--gold-rgb) / 22%);
     }
 
     .brand {
-      border-bottom-color: rgb(198 161 91 / 30%);
+      border-bottom-color: rgb(var(--gold-rgb) / 30%);
     }
 
     .brand-mark,
     .brand-period {
-      color: $gold-light;
+      color: var(--gold-light);
     }
 
     .side-label {
-      color: rgb(228 202 145 / 80%);
-      border-bottom-color: rgb(198 161 91 / 22%);
+      color: rgb(var(--gold-rgb) / 80%);
+      border-bottom-color: rgb(var(--gold-rgb) / 22%);
     }
 
     .nav-item {
       &.nav-item-active,
       &[aria-current="page"] {
-        box-shadow: inset 3px 0 $gold;
+        box-shadow: inset 3px 0 var(--gold);
 
         svg, [class^="lucide-"], [class*=" lucide-"] {
-          color: $gold-light;
+          color: var(--gold-light);
         }
       }
     }
 
     .profile-button .avatar {
-      background: rgb(198 161 91 / 15%);
-      color: $gold-light;
-      box-shadow: 0 0 0 1px rgb(198 161 91 / 60%);
+      background: rgb(var(--gold-rgb) / 15%);
+      color: var(--gold-light);
+      box-shadow: 0 0 0 1px rgb(var(--gold-rgb) / 60%);
     }
 
     // Barre du haut : fin filet doré dégradé en bas
@@ -212,7 +212,7 @@ textarea:focus {
         bottom: -1px;
         left: 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent, $gold 50%, transparent);
+        background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
         pointer-events: none;
       }
     }
@@ -223,20 +223,20 @@ textarea:focus {
 .admin-hero,
 .worker-hero,
 .client-hero {
-  border-color: rgb(198 161 91 / 45%);
+  border-color: rgb(var(--gold-rgb) / 45%);
   box-shadow:
-    inset 0 2px 0 rgb(198 161 91 / 70%),
+    inset 0 2px 0 rgb(var(--gold-rgb) / 70%),
     0 12px 30px rgb(22 85 45 / 10%);
 }
 
 .hero-card {
-  border-top: 2px solid $gold;
+  border-top: 2px solid var(--gold);
 }
 
 .admin-hero-kicker,
 .worker-hero-kicker,
 .client-hero-kicker {
-  color: $gold-light;
+  color: var(--gold-light);
 }
 
 // ---------- Respect de "réduire les animations" ----------
