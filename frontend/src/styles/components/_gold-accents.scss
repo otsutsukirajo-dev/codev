@@ -249,3 +249,69 @@ textarea:focus {
     &:hover { transform: none; }
   }
 }
+
+/* ===== Finition visuelle Tohana ===== */
+:root {
+  --tohana-radius: 16px;
+  --tohana-shadow: 0 8px 28px rgb(25 40 30 / 7%);
+}
+
+:root[data-theme='dark'] {
+  --tohana-shadow: 0 8px 28px rgb(0 0 0 / 20%);
+}
+
+.stat-card,
+.admin-stat-card,
+.worker-stat-card,
+.service-card,
+.professional-card,
+.admin-service-card,
+.admin-panel,
+.messaging-panel,
+.auth-card {
+  border-radius: var(--tohana-radius);
+  box-shadow: var(--tohana-shadow);
+}
+
+.button,
+button.button-primary,
+.button-primary {
+  border-radius: 11px;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.button:hover:not(:disabled),
+.button-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+input,
+select,
+textarea {
+  border-radius: 10px;
+}
+
+.sidebar {
+  box-shadow: 4px 0 24px rgb(0 0 0 / 5%);
+}
+
+.topbar {
+  backdrop-filter: blur(12px);
+}
+
+@media (max-width: 600px) {
+  .stat-card,
+  .admin-stat-card,
+  .worker-stat-card,
+  .service-card,
+  .professional-card {
+    border-radius: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button-primary {
+    transition: none;
+  }
+}
