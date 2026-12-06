@@ -5,7 +5,11 @@ const configuredClientOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
-const clientOrigins = [...new Set([...configuredClientOrigins, 'https://localhost'])];
+const clientOrigins = [...new Set([
+  ...configuredClientOrigins,
+  'https://localhost',
+  'https://tohana.vercel.app',
+])];
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('PORT doit être un numéro de port valide.');

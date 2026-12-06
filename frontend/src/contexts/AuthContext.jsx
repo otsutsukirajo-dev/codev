@@ -1,5 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { apiRequest } from '../services/api.js';
+import {
+  apiRequest,
+  clearNativeSessionToken,
+  isNativePlatform,
+  setNativeSessionToken,
+} from '../services/api.js';
 
 const AuthContext = createContext(null);
 
@@ -12,6 +17,7 @@ export function AuthProvider({ children }) {
     apiRequest('/auth/me', { signal: controller.signal })
       .then(setUser)
       .catch((error) => {
+        if (isNativePlatform() && error.status === 401) clearNativeSessionToken();
         if (error.name !== 'AbortError' && error.status !== 401) {
           console.error('Impossible de vérifier la session.', error);
         }
@@ -24,25 +30,35 @@ export function AuthProvider({ children }) {
   }, []);
 
   async function signIn(credentials) {
-    const authenticatedUser = await apiRequest('/auth/login', {
+    const nativePlatform = isNativePlatform();
+    const result = await apiRequest(nativePlatform ? '/auth/native/login' : '/auth/login', {
       method: 'POST',
       body: credentials,
     });
+    const authenticatedUser = nativePlatform ? result.user : result;
+    if (nativePlatform) setNativeSessionToken(result.token);
     setUser(authenticatedUser);
     return authenticatedUser;
   }
 
   async function signUp(details) {
-    const registeredUser = await apiRequest('/auth/register', {
+    const nativePlatform = isNativePlatform();
+    const result = await apiRequest(nativePlatform ? '/auth/native/register' : '/auth/register', {
       method: 'POST',
       body: details,
     });
+    const registeredUser = nativePlatform ? result.user : result;
+    if (nativePlatform) setNativeSessionToken(result.token);
     setUser(registeredUser);
     return registeredUser;
   }
 
   async function signOut() {
-    await apiRequest('/auth/logout', { method: 'POST' });
+    if (isNativePlatform()) {
+      clearNativeSessionToken();
+    } else {
+      await apiRequest('/auth/logout', { method: 'POST' });
+    }
     setUser(null);
   }
 

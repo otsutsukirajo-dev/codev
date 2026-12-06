@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
+    "prestart": "npm run db:migrate",
     "start": "node src/server.js",
     "db:migrate": "node src/scripts/migrate.js",
     "admin:create": "node src/scripts/createAdmin.js"
