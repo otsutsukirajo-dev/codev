@@ -1,0 +1,124 @@
+// =============================================================================
+// Composants — Modals
+// =============================================================================
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+  animation: backdropFade 200ms ease;
+
+  @keyframes backdropFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+.request-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 0.875rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 0 10px 10px -5px rgb(0 0 0 / 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlide 250ms ease-out;
+
+  @keyframes modalSlide {
+    from {
+      opacity: 0;
+      transform: translatey(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translatey(0) scale(1);
+    }
+  }
+
+  @media (min-width: 640px) {
+    max-width: 560px;
+  }
+}
+
+.request-modal section,
+.request-modal > section {
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: 80vh;
+  flex: 1;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2f6d54;
+  margin-bottom: 0.375rem;
+}
+
+.success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+}
+
+.success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: #f0fdf4;
+  color: #166534;
+  border-radius: 50%;
+
+  svg, [class^="lucide-"], [class*=" lucide-"] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+.success-state h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #242923;
+}
+
+.success-state p {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.modal-intro {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.request-form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #242923;
+  margin-bottom: 0.375rem;
+}

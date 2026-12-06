@@ -1,0 +1,19 @@
+{
+  "name": "handicap-assistance",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "start:backend": "npm run start --workspace backend",
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "admin:create": "npm run admin:create --workspace backend",
+    "test": "npm test --workspace backend",
+    "db:seed:test": "npm run db:seed:test --workspace backend"
+  }
+}

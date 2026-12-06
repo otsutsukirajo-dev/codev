@@ -1,0 +1,49 @@
+// =============================================================================
+// États manquants : classes utilisées dans le JSX mais qui n'avaient aucun style
+// =============================================================================
+
+// Chargement de la session (ProtectedRoute)
+.route-loading {
+  display: grid;
+  min-height: 40vh;
+  place-items: center;
+  margin: 0;
+  color: $muted;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+// Page "fonctionnalité en développement"
+.feature-placeholder {
+  max-width: 560px;
+  margin: 3rem auto;
+  padding: 2rem 2.25rem;
+  text-align: center;
+  background: #ffffff;
+  border: 1px dashed $gold;
+  border-radius: 1rem;
+
+  h1 {
+    margin: 0 0 0.6rem;
+    color: $ink;
+    font-size: 1.35rem;
+  }
+
+  p {
+    margin: 0;
+    color: $muted;
+    line-height: 1.6;
+  }
+}
+
+// Pastille "API indisponible"
+.api-status.api-status-offline {
+  color: #b42318;
+  background: #fef3f2;
+  border-color: #fecdca;
+}
+
+// Erreur dans la messagerie
+.messaging-error {
+  margin: 0.75rem 1rem;
+}

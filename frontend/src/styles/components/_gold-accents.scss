@@ -1,0 +1,251 @@
+// =============================================================================
+// Accents or (gold) — à importer EN DERNIER dans main.scss
+// -----------------------------------------------------------------------------
+// Tout l'or du site est ici : pour l'enlever, supprime simplement l'import.
+// Pour changer la teinte, modifie $gold / $gold-light / $gold-dark dans variables.scss.
+// =============================================================================
+
+// ---------- Petites touches globales ----------
+::selection {
+  background: rgb(198 161 91 / 30%);
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: rgb(198 161 91 / 70%);
+}
+
+// Champs de formulaire : le focus passe à l'or
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: $gold;
+  box-shadow: 0 0 0 3px rgb(198 161 91 / 18%);
+}
+
+// ---------- Boutons ----------
+.button-primary {
+  box-shadow: inset 0 -2px 0 rgb(198 161 91 / 55%);
+
+  &:hover:not(:disabled) {
+    border-color: $gold;
+  }
+}
+
+// Nouveau bouton doré (à utiliser en plus de .button) : <button class="button button-gold">
+.button-gold {
+  background: $gold-gradient;
+  border-color: $gold-dark;
+  color: #2b2008;
+  box-shadow: 0 4px 12px rgb(198 161 91 / 30%);
+
+  &:hover:not(:disabled) {
+    background: $gold-gradient;
+    border-color: $gold-dark;
+    filter: brightness(1.06);
+  }
+}
+
+// Boutons "pilule" des bandeaux (fond vert foncé) → or
+.admin-hero-button,
+.worker-hero-button,
+.client-hero .client-hero-button {
+  background: $gold-gradient;
+  color: #2b2008;
+  box-shadow: 0 6px 16px rgb(198 161 91 / 30%);
+  transition: filter 150ms ease, transform 150ms ease;
+
+  &:hover {
+    background: $gold-gradient;
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+}
+
+.filter-chip.filter-chip-active {
+  box-shadow: 0 0 0 2px rgb(198 161 91 / 40%);
+}
+
+// ---------- Petits titres (kickers) et pastilles ----------
+.section-kicker,
+.auth-kicker {
+  color: $gold-dark;
+}
+
+.eyebrow-dot {
+  background: $gold;
+  box-shadow: 0 0 0 3px rgb(198 161 91 / 22%);
+}
+
+// ---------- Cartes : survol doré ----------
+.stat-card,
+.admin-stat-card,
+.worker-stat-card,
+.service-card,
+.professional-card,
+.admin-service-card {
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+
+  &:hover {
+    border-color: $gold;
+    box-shadow: 0 10px 24px -12px rgb(198 161 91 / 55%);
+  }
+}
+
+.admin-panel,
+.messaging-panel {
+  border-top: 2px solid $gold;
+}
+
+// Étoiles / notes
+.professional-card .rating {
+  color: $gold-dark;
+
+  svg, [class^="lucide-"], [class*=" lucide-"] {
+    color: $gold;
+    fill: $gold;
+  }
+}
+
+// Icônes "orange" → vraie teinte or, pour rester harmonieux
+.stat-card .stat-icon-peach,
+.client-shell .stat-icon-peach,
+.worker-stat-orange,
+.admin-stat-card.admin-stat-orange .admin-stat-icon {
+  background: linear-gradient(145deg, $gold-light, $gold-dark);
+  color: #fff;
+}
+
+.stat-card-note .stat-icon,
+.service-icon-gold {
+  background: $gold-soft;
+  color: $gold-dark;
+}
+
+.avatar-gold {
+  background: $gold-soft;
+  color: $gold-dark;
+}
+
+// ---------- Modals ----------
+.request-modal {
+  box-shadow:
+    inset 0 3px 0 $gold,
+    0 20px 25px -5px rgb(0 0 0 / 15%),
+    0 10px 10px -5px rgb(0 0 0 / 5%);
+}
+
+// ---------- Messagerie ----------
+.messaging-message-own {
+  border-color: rgb(198 161 91 / 50%);
+  background: $gold-soft;
+}
+
+.messaging-avatar {
+  box-shadow: 0 0 0 2px rgb(198 161 91 / 45%);
+}
+
+// ---------- Pied de page ----------
+.page-footer {
+  border-top-color: rgb(198 161 91 / 35%);
+}
+
+// ---------- Connexion / inscription ----------
+.auth-card {
+  box-shadow:
+    inset 0 3px 0 $gold,
+    0 25px 70px rgb(16 42 36 / 7%),
+    0 3px 12px rgb(16 42 36 / 3%);
+}
+
+// ---------- Coque des dashboards (admin, client, tohana) ----------
+@each $shell in ('.admin-shell', '.client-shell', '.worker-shell') {
+  #{$shell} {
+    // Menu latéral (fond vert foncé) : traits et icônes dorés
+    .sidebar {
+      border-right-color: rgb(198 161 91 / 22%);
+    }
+
+    .brand {
+      border-bottom-color: rgb(198 161 91 / 30%);
+    }
+
+    .brand-mark,
+    .brand-period {
+      color: $gold-light;
+    }
+
+    .side-label {
+      color: rgb(228 202 145 / 80%);
+      border-bottom-color: rgb(198 161 91 / 22%);
+    }
+
+    .nav-item {
+      &.nav-item-active,
+      &[aria-current="page"] {
+        box-shadow: inset 3px 0 $gold;
+
+        svg, [class^="lucide-"], [class*=" lucide-"] {
+          color: $gold-light;
+        }
+      }
+    }
+
+    .profile-button .avatar {
+      background: rgb(198 161 91 / 15%);
+      color: $gold-light;
+      box-shadow: 0 0 0 1px rgb(198 161 91 / 60%);
+    }
+
+    // Barre du haut : fin filet doré dégradé en bas
+    .topbar {
+      position: sticky;
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: -1px;
+        left: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, $gold 50%, transparent);
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+// Bandeaux d'accueil (fond vert foncé) : cadre doré discret + filet du haut
+.admin-hero,
+.worker-hero,
+.client-hero {
+  border-color: rgb(198 161 91 / 45%);
+  box-shadow:
+    inset 0 2px 0 rgb(198 161 91 / 70%),
+    0 12px 30px rgb(22 85 45 / 10%);
+}
+
+.hero-card {
+  border-top: 2px solid $gold;
+}
+
+.admin-hero-kicker,
+.worker-hero-kicker,
+.client-hero-kicker {
+  color: $gold-light;
+}
+
+// ---------- Respect de "réduire les animations" ----------
+@media (prefers-reduced-motion: reduce) {
+  .admin-hero-button,
+  .worker-hero-button,
+  .client-hero .client-hero-button {
+    transition: none;
+
+    &:hover { transform: none; }
+  }
+}

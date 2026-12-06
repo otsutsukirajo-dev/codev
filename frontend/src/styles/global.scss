@@ -1,0 +1,215 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-size: 14px;
+  font-weight: 400;
+
+  color-scheme: light;
+
+  --page-bg: #f7f8f6;
+  --card-bg: #ffffff;
+  --surface-bg: #ffffff;
+  --input-bg: #ffffff;
+  --ink: #242923;
+  --muted: #818780;
+  --line: #e9ebe7;
+  --green: #2f6d54;
+  --green-dark: #214e3c;
+  --gold: #c6a15b;
+  --gold-light: #e4ca91;
+  --gold-soft: #fbf5e6;
+  --focus: #78ad90;
+
+  color: var(--ink);
+  background: var(--page-bg);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page-bg: #151a17;
+  --card-bg: #202923;
+  --surface-bg: #252f29;
+  --input-bg: #202923;
+  --ink: #edf2ed;
+  --muted: #a4afa7;
+  --line: #39463d;
+  --green: #78ad90;
+  --green-dark: #a4cfb4;
+  --gold: #e4ca91;
+  --gold-light: #f0dcae;
+  --gold-soft: #383326;
+  --focus: #a4cfb4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--page-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--page-bg);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  color: var(--ink);
+  background: var(--input-bg);
+  border-color: var(--line);
+}
+
+a {
+  color: var(--green);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #ffffff;
+  background: var(--green);
+}
+
+@media (max-width: 320px) {
+  body {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+// =====================================================
+// TOHANA — Préférences globales
+// =====================================================
+
+.tohana-global-settings {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 13px;
+
+  color: var(--ink);
+  background: var(--card-bg);
+
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+
+  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.13);
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    color: var(--gold-dark, var(--gold));
+    background: var(--surface-bg);
+
+    cursor: pointer;
+
+    &:hover {
+      background: var(--gold-soft);
+    }
+  }
+
+  select {
+    max-width: 125px;
+    padding: 8px 5px;
+
+    border: 0;
+    outline: none;
+
+    color: var(--ink);
+    background: var(--card-bg);
+
+    cursor: pointer;
+    font-size: 13px;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  body {
+    color: var(--ink);
+    background: var(--page-bg);
+  }
+
+  .tohana-global-settings {
+    box-shadow: 0 5px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+@media (max-width: 600px) {
+  .tohana-global-settings {
+    right: 12px;
+    bottom: 12px;
+    gap: 6px;
+    padding: 7px 9px;
+  }
+}

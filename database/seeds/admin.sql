@@ -1,0 +1,1 @@
+-- TODO: Seed an administrator using a securely hashed password.
