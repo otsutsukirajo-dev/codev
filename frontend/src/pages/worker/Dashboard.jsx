@@ -23,6 +23,7 @@ import PortalSwitcher from '../../components/common/PortalSwitcher.jsx';
 import MessagingPanel from '../../components/messaging/MessagingPanel.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
 import { apiRequest } from '../../services/api.js';
+import { usePreferences } from '../../contexts/PreferencesContext.jsx';
 
 const workerSections = ['Accueil', 'Mes invitations', 'Mes missions', 'Mon planning', 'Messages'];
 
@@ -50,6 +51,8 @@ function WorkerDashboard() {
   const [error, setError] = useState('');
   const [pendingAction, setPendingAction] = useState('');
   const { user, signOut } = useAuthContext();
+  const { language } = usePreferences();
+  const mg = language === 'mg';
   const navigate = useNavigate();
 
   async function loadWorkerData() {
@@ -143,14 +146,15 @@ function WorkerDashboard() {
   return (
     <div className="app-shell worker-shell">
       <a className="skip-link" href="#worker-main">Aller au contenu principal</a>
-      <aside ref={menuRef} id="app-navigation" className={`sidebar worker-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar worker-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
         <a className="brand" href="#worker-main" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span></span>
         </a>
-        <div className="side-label">ESPACE PROFESSIONNEL</div>
+        <div className="side-label">{mg ? "TOERAN’NY MATIHANINA" : "ESPACE PROFESSIONNEL"}</div>
         <nav className="nav-list" aria-label="Menu professionnel">
           {workerSections.map((section) => {
+            const navLabel = mg ? ({ 'Accueil': 'Fandraisana', 'Mes invitations': 'Fanasana', 'Mes missions': 'Ny asako', 'Mon planning': 'Fandaharam-potoanako', 'Messages': 'Hafatra' }[section] ?? section) : section;
             const Icon = section === 'Accueil' ? HeartHandshake
               : section === 'Mes invitations' ? Send
                 : section === 'Mes missions' ? BriefcaseBusiness
@@ -165,7 +169,7 @@ function WorkerDashboard() {
                 type="button"
               >
                 <Icon size={19} />
-                <span>{section}</span>
+                <span>{navLabel}</span>
                 {section === 'Mes invitations' && pendingInvitations.length > 0 && <span className="nav-badge">{pendingInvitations.length}</span>}
               </button>
             );
@@ -199,7 +203,7 @@ function WorkerDashboard() {
           >
             <Menu size={21} aria-hidden="true" />
           </button>
-          <div className="breadcrumb"><span>Mon espace</span><span className="breadcrumb-slash">/</span><strong>{activeSection}</strong></div>
+          <div className="breadcrumb"><span>{mg ? 'Ny toerako' : 'Mon espace'}</span><span className="breadcrumb-slash">/</span><strong>{activeSection}</strong></div>
           <div className="topbar-actions">
             <PortalSwitcher current="worker" />
             <ApiStatus />
@@ -216,7 +220,7 @@ function WorkerDashboard() {
               <section className="worker-hero">
                 <div className="worker-hero-copy">
                   <span className="worker-hero-kicker"><ShieldCheck size={15} /> ESPACE PROFESSIONNEL</span>
-                  <h1>Ensemble pour une société <em>plus inclusive.</em></h1>
+                  <h1>{mg ? <>Miara-mamorona fiarahamonina <em>misokatra ho an’ny rehetra.</em></> : <>Ensemble pour une société <em>plus inclusive.</em></>}</h1>
                   <p>Votre engagement contribue à rendre l’accompagnement accessible à toutes et à tous.</p>
                   <button className="button worker-hero-button" onClick={() => openSection('Mes invitations')}>Voir mes invitations <ArrowRight size={16} /></button>
                 </div>
@@ -243,7 +247,7 @@ function WorkerDashboard() {
 
               <div className="worker-dashboard-grid">
                 <section className="worker-panel worker-invitations-panel" aria-labelledby="worker-invitations-title">
-                  <div className="worker-panel-heading"><div><span className="section-kicker">À CONSULTER</span><h2 id="worker-invitations-title">Invitations récentes</h2></div><button className="text-button" onClick={() => openSection('Mes invitations')}>Voir tout <ArrowRight size={14} /></button></div>
+                  <div className="worker-panel-heading"><div><span className="section-kicker">À CONSULTER</span><h2 id="worker-invitations-title">{mg ? 'Fanasana vao haingana' : 'Invitations récentes'}</h2></div><button className="text-button" onClick={() => openSection('Mes invitations')}>{mg ? 'Jereo rehetra' : 'Voir tout'} <ArrowRight size={14} /></button></div>
                   {pendingInvitations.length ? pendingInvitations.slice(0, 4).map((invitation) => (
                     <article className="worker-invitation-row" key={invitation.id}>
                       <span className="worker-list-icon"><UsersRound size={17} /></span>
@@ -258,7 +262,7 @@ function WorkerDashboard() {
                 </section>
 
                 <section className="worker-panel worker-activity-panel" aria-labelledby="worker-activity-title">
-                  <div className="worker-panel-heading"><div><span className="section-kicker">SUIVI PERSONNEL</span><h2 id="worker-activity-title">Activité récente</h2></div><Clock3 size={18} className="worker-muted-icon" /></div>
+                  <div className="worker-panel-heading"><div><span className="section-kicker">SUIVI PERSONNEL</span><h2 id="worker-activity-title">{mg ? 'Asa vao haingana' : 'Activité récente'}</h2></div><Clock3 size={18} className="worker-muted-icon" /></div>
                   {requests.slice(0, 4).map((request) => (
                     <div className="worker-activity-row" key={request.id}>
                       <span className="worker-activity-icon"><FileText size={15} /></span>
@@ -279,7 +283,7 @@ function WorkerDashboard() {
             </>
           ) : activeSection === 'Mes invitations' ? (
             <section className="worker-panel worker-list-page" aria-labelledby="worker-all-invitations-title">
-              <div className="worker-panel-heading"><div><span className="section-kicker">DEMANDES DE CLIENTS</span><h1 id="worker-all-invitations-title">Mes invitations</h1></div><span className="worker-panel-count">{pendingInvitations.length} en attente</span></div>
+              <div className="worker-panel-heading"><div><span className="section-kicker">DEMANDES DE CLIENTS</span><h1 id="worker-all-invitations-title">{mg ? 'Ny fanasako' : 'Mes invitations'}</h1></div><span className="worker-panel-count">{pendingInvitations.length} en attente</span></div>
               {error && <p className="auth-error" role="alert">{error}<button className="text-button" onClick={loadWorkerData}>Réessayer</button></p>}
               {isLoading ? <p className="worker-list-message" role="status">Chargement de vos invitations…</p> : invitations.length ? invitations.map((invitation) => (
                 <article className="worker-invitation-row" key={invitation.id}>
@@ -292,7 +296,7 @@ function WorkerDashboard() {
             </section>
           ) : activeSection === 'Mes missions' ? (
             <section className="worker-panel worker-list-page" aria-labelledby="worker-missions-title">
-              <div className="worker-panel-heading"><div><span className="section-kicker">SUIVI DES DEMANDES</span><h1 id="worker-missions-title">Mes missions</h1></div><span className="worker-panel-count">{requests.length} demandes</span></div>
+              <div className="worker-panel-heading"><div><span className="section-kicker">SUIVI DES DEMANDES</span><h1 id="worker-missions-title">{mg ? 'Ny asako' : 'Mes missions'}</h1></div><span className="worker-panel-count">{requests.length} demandes</span></div>
               {error && <p className="auth-error" role="alert">{error}<button className="text-button" onClick={loadWorkerData}>Réessayer</button></p>}
               {isLoading ? <p className="worker-list-message" role="status">Chargement de vos missions…</p> : requests.length ? requests.map((request) => (
                 <article className="worker-invitation-row" key={request.id}>
@@ -304,7 +308,7 @@ function WorkerDashboard() {
             </section>
           ) : activeSection === 'Mon planning' ? (
             <section className="worker-panel worker-list-page" aria-labelledby="worker-planning-title">
-              <div className="worker-panel-heading"><div><span className="section-kicker">DATES À VENIR</span><h1 id="worker-planning-title">Mon planning</h1></div><span className="worker-panel-count">{upcomingRequests.length} à venir</span></div>
+              <div className="worker-panel-heading"><div><span className="section-kicker">DATES À VENIR</span><h1 id="worker-planning-title">{mg ? 'Ny fandaharam-potoanako' : 'Mon planning'}</h1></div><span className="worker-panel-count">{upcomingRequests.length} à venir</span></div>
               {error && <p className="auth-error" role="alert">{error}<button className="text-button" onClick={loadWorkerData} type="button">Réessayer</button></p>}
               {isLoading ? <p className="worker-list-message" role="status">Chargement du planning…</p> : upcomingRequests.length ? upcomingRequests.map((request) => (
                 <article className="worker-invitation-row" key={request.id}>

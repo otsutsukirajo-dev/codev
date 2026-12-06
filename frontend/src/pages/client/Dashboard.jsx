@@ -33,6 +33,7 @@ import MessagingPanel from '../../components/messaging/MessagingPanel.jsx';
 import PreferencesControls from '../../components/common/PreferencesControls.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
 import { apiRequest } from '../../services/api.js';
+import { usePreferences } from '../../contexts/PreferencesContext.jsx';
 
 const services = [
   { id: 'transport', title: 'Transport adapté', description: 'Un trajet confortable, pensé pour vous.', icon: CarFront, color: 'mint' },
@@ -134,6 +135,8 @@ function ClientDashboard() {
   const menuButtonRef = useRef(null);
   const modalRef = useRef(null);
   const { user, signOut } = useAuthContext();
+  const { language } = usePreferences();
+  const mg = language === 'mg';
   const navigate = useNavigate();
   const today = new Date();
 
@@ -384,15 +387,17 @@ function ClientDashboard() {
   return (
     <div className={`app-shell client-shell ${reduceMotion ? 'client-reduced-motion' : ''}`}>
       <a className="skip-link" href="#main-content">Aller au contenu principal</a>
-      <aside ref={menuRef} id="app-navigation" className={`sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
         <a className="brand" href="#main-content" onClick={() => openSection('Accueil')} aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={23} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span></span>
         </a>
 
-        <div className="side-label">VOTRE ESPACE</div>
+        <div className="side-label">{mg ? "NY TOERAKO" : "VOTRE ESPACE"}</div>
         <nav className="nav-list" aria-label="Menu">
-          {navigation.map(({ label, icon: Icon }) => (
+          {navigation.map(({ label, icon: Icon }) => {
+            const navLabel = mg ? ({ 'Accueil': 'Fandraisana', 'Mes demandes': 'Ny fangatahako', 'Mes invitations': 'Fanasana', 'Messages': 'Hafatra', 'Mon planning': 'Fandaharam-potoanako', 'Profil': 'Mombamomba ahy', 'Paramètres': 'Fikirana' }[label] ?? label) : label;
+            return (
             <button
               className={`nav-item ${activeNav === label ? 'nav-item-active' : ''}`}
               key={label}
@@ -401,15 +406,16 @@ function ClientDashboard() {
               type="button"
             >
               <Icon size={19} aria-hidden="true" />
-              <span>{label}</span>
+              <span>{navLabel}</span>
               {label === 'Mes demandes' && activeRequestCount > 0 && <span className="nav-badge">{activeRequestCount}</span>}
               {label === 'Mes invitations' && pendingInvitationCount > 0 && <span className="nav-badge">{pendingInvitationCount}</span>}
               {label === 'Messages' && conversationCount > 0 && <span className="nav-badge">{conversationCount}</span>}
             </button>
-          ))}
+          );
+          })}
           <button className="nav-item client-logout-link" onClick={handleSignOut} type="button">
             <LogOut size={19} aria-hidden="true" />
-            <span>Déconnexion</span>
+            <span>{mg ? 'Hivoaka' : 'Déconnexion'}</span>
           </button>
         </nav>
 
@@ -469,7 +475,7 @@ function ClientDashboard() {
                   <section className="client-hero" aria-labelledby="hero-title">
                     <div className="client-hero-copy">
                       <span className="client-hero-kicker"><Sparkles size={14} /> VOTRE ESPACE, VOTRE RYTHME</span>
-                      <h1 id="hero-title">Bienvenue, {user?.fullName?.split(' ')[0] ?? 'chez vous'} !</h1>
+                      <h1 id="hero-title">{mg ? 'Tongasoa' : 'Bienvenue'}, {user?.fullName?.split(' ')[0] ?? (mg ? 'eto amin’ny sehatra' : 'chez vous')} !</h1>
                       <p>Des services adaptés et des professionnels de confiance pour vous accompagner au quotidien.</p>
                       <button className="button client-hero-button" onClick={() => document.getElementById('services-title')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })}>
                         Découvrir les services <ArrowRight size={16} />
@@ -541,7 +547,7 @@ function ClientDashboard() {
 
                   <section className="client-services-section" aria-labelledby="services-title">
                     <div className="client-section-heading">
-                      <div><span className="section-kicker">SERVICES D’ACCOMPAGNEMENT</span><h2 id="services-title">De quoi avez-vous besoin ?</h2></div>
+                      <div><span className="section-kicker">SERVICES D’ACCOMPAGNEMENT</span><h2 id="services-title">{mg ? 'Inona no ilainao ?' : 'De quoi avez-vous besoin ?'}</h2></div>
                       <button className="client-link-button" onClick={() => openRequest()}>Tout voir <ArrowRight size={15} /></button>
                     </div>
                     <div className="client-services-grid">
@@ -604,7 +610,7 @@ function ClientDashboard() {
                     </article>
                     <article className="client-activity-card">
                       <div className="client-section-heading">
-                        <div><span className="section-kicker">VOTRE ACTIVITÉ</span><h3>En un coup d’œil</h3></div>
+                        <div><span className="section-kicker">VOTRE ACTIVITÉ</span><h3>{mg ? 'Topimaso' : 'En un coup d’œil'}</h3></div>
                         <button className="client-icon-link" onClick={() => openSection('Mes demandes')} aria-label="Afficher mes demandes"><ArrowUpRight size={17} /></button>
                       </div>
                       <div className="client-progress-row">
@@ -622,7 +628,7 @@ function ClientDashboard() {
 
                 <section className="professionals-section client-professionals-section" aria-labelledby="professionals-title">
                   <div className="section-heading professionals-heading">
-                    <div><span className="section-kicker">DES PROFESSIONNELS PRÈS DE VOUS</span><h2 id="professionals-title">Ils peuvent vous aider</h2></div>
+                    <div><span className="section-kicker">DES PROFESSIONNELS PRÈS DE VOUS</span><h2 id="professionals-title">{mg ? 'Afaka manampy anao izy ireo' : 'Ils peuvent vous aider'}</h2></div>
                     <span className="client-result-count">{filteredProfessionals.length} résultat{filteredProfessionals.length > 1 ? 's' : ''}</span>
                   </div>
                   <div className="filter-row" aria-label="Filtrer par spécialité">
@@ -730,14 +736,14 @@ function ClientDashboard() {
               ) : requests.length ? (
                 <div className="client-request-empty">
                   <Search size={23} />
-                  <h2>Aucune demande trouvée</h2>
+                  <h2>{mg ? 'Tsy misy fangatahana hita' : 'Aucune demande trouvée'}</h2>
                   <p>Essayez un autre terme ou réinitialisez les filtres.</p>
                   <button className="client-link-button" onClick={() => { setRequestSearch(''); setRequestStatusFilter('all'); }} type="button">Réinitialiser les filtres</button>
                 </div>
               ) : (
                 <div className="client-request-empty">
                   <FileText size={25} />
-                  <h2>Vous n’avez pas encore de demande</h2>
+                  <h2>{mg ? 'Mbola tsy manana fangatahana ianao' : 'Vous n’avez pas encore de demande'}</h2>
                   <p>Créez une demande pour trouver un accompagnement adapté à vos besoins.</p>
                   <button className="button button-primary" onClick={() => openRequest()} type="button"><Plus size={16} /> Créer ma première demande</button>
                 </div>
@@ -763,9 +769,9 @@ function ClientDashboard() {
                   { title: 'Refusées', value: declinedInvitationCount, icon: X },
                 ]}
               />
-              <section className="client-record-list-panel" aria-label="Historique des invitations">
+              <section className="client-record-list-panel" aria-label="{mg ? 'Tantaran’ny fanasana' : 'Historique des invitations'}">
                 <div className="client-record-list-heading">
-                  <div><span className="section-kicker">SUIVI DES RÉPONSES</span><h2>Historique des invitations</h2></div>
+                  <div><span className="section-kicker">SUIVI DES RÉPONSES</span><h2>{mg ? 'Tantaran’ny fanasana' : 'Historique des invitations'}</h2></div>
                   <span>{invitations.length} au total</span>
                 </div>
                 {invitations.length ? (
@@ -787,7 +793,7 @@ function ClientDashboard() {
                 ) : (
                   <div className="client-request-empty">
                     <Send size={25} />
-                    <h2>Aucune invitation pour le moment</h2>
+                    <h2>{mg ? 'Tsy mbola misy fanasana' : 'Aucune invitation pour le moment'}</h2>
                     <p>Créez une demande de service pour pouvoir contacter un professionnel.</p>
                     <button className="button button-primary" onClick={() => openRequest()} type="button"><Plus size={16} /> Créer une demande</button>
                   </div>
@@ -832,7 +838,7 @@ function ClientDashboard() {
               />
               <section className="client-record-list-panel" aria-label="Demandes à venir">
                 <div className="client-record-list-heading">
-                  <div><span className="section-kicker">DATES À VENIR</span><h2>Vos prochains services</h2></div>
+                  <div><span className="section-kicker">DATES À VENIR</span><h2>{mg ? 'Ireo tolotra manaraka anao' : 'Vos prochains services'}</h2></div>
                   <span>{upcomingRequests.length} à venir</span>
                 </div>
                 {upcomingRequests.length ? (
@@ -854,7 +860,7 @@ function ClientDashboard() {
                 ) : (
                   <div className="client-request-empty">
                     <CalendarDays size={25} />
-                    <h2>Aucun service à venir</h2>
+                    <h2>{mg ? 'Tsy misy tolotra ho avy' : 'Aucun service à venir'}</h2>
                     <p>Les demandes futures en attente ou confirmées apparaîtront ici.</p>
                     <button className="button button-primary" onClick={() => openRequest()} type="button"><Plus size={16} /> Créer une demande</button>
                   </div>
@@ -893,7 +899,7 @@ function ClientDashboard() {
               <section className="client-content-panel client-profile-page">
                 <div className="client-profile-details">
                   <span className="client-profile-large-avatar">{user?.fullName?.split(' ').map((part) => part[0]).join('').slice(0, 2)}</span>
-                  <div><h2>{user?.fullName}</h2><p>Compte client Ouvrier</p></div>
+                  <div><h2>{user?.fullName}</h2><p>{mg ? 'Kaontin’ny mpanjifa Ouvrier' : 'Compte client Ouvrier'}</p></div>
                 </div>
                 <dl className="client-profile-fields">
                   <div><dt>Nom complet</dt><dd>{user?.fullName || 'Non renseigné'}</dd></div>
@@ -949,7 +955,7 @@ function ClientDashboard() {
             ) : (
               <>
                 <span className="section-kicker">UN ACCOMPAGNEMENT SUR MESURE</span>
-                <h2 id="request-title">Votre nouvelle demande</h2>
+                <h2 id="request-title">{mg ? 'Fangatahanao vaovao' : 'Votre nouvelle demande'}</h2>
                 <p className="modal-intro">Quelques détails nous aideront à trouver la bonne personne pour vous.</p>
                 <form className="request-form" onSubmit={submitRequest}>
                   <label>Type de service

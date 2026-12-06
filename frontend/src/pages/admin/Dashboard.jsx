@@ -31,6 +31,7 @@ import PortalSwitcher from '../../components/common/PortalSwitcher.jsx';
 import ActivityChart from '../../components/dashboard/ActivityChart.jsx';
 import { useAuthContext } from '../../contexts/AuthContext.jsx';
 import { apiRequest } from '../../services/api.js';
+import { usePreferences } from '../../contexts/PreferencesContext.jsx';
 
 const categoryLabels = {
   transport: 'Transport adapté',
@@ -146,6 +147,8 @@ function AdminDashboard() {
   const [updatingWorkerId, setUpdatingWorkerId] = useState(null);
   const [isCreatingWorker, setIsCreatingWorker] = useState(false);
   const { user, signOut } = useAuthContext();
+  const { language } = usePreferences();
+  const mg = language === 'mg';
   const navigate = useNavigate();
 
   async function loadDashboard() {
@@ -357,6 +360,18 @@ function AdminDashboard() {
     .sort((left, right) => new Date(left.requested_at) - new Date(right.requested_at));
   const initials = initialsFor(user?.fullName);
   const currentSection = sectionDetails[activePage];
+  const translatedSections = {
+    users: { title: 'Mpampiasa', description: 'Jereo ny kaontin’ny mpanjifa sy ny mombamomba azy.' },
+    professionals: { title: 'Matihanina', description: 'Araho ny mombamomba sy ny fanamarinana ireo matihanina.' },
+    requests: { title: 'Fangatahana', description: 'Jereo ireo fangatahana tolotra sy ny fivoarany.' },
+    invitations: { title: 'Fanasana', description: 'Araho ireo fanasana alefa eo amin’ny mpanjifa sy ny matihanina.' },
+    messages: { title: 'Hafatra', description: 'Jereo ny antontan’isa momba ny hafatra.' },
+    planning: { title: 'Fandaharam-potoana', description: 'Jereo ireo tolotra efa voalahatra.' },
+    services: { title: 'Tolotra', description: 'Jereo ireo sokajin-tolotra misy.' },
+    reports: { title: 'Tatitra', description: 'Famakafakana ny fangatahana araka ny tolotra sy ny fotoana.' },
+    settings: { title: 'Fikirana', description: 'Mombamomba ny kaontinao sy ny fidirana amin’ny fitantanana.' },
+  };
+  const displayedSection = mg ? (translatedSections[activePage] ?? { title: 'Tabilao', description: 'Topimaso momba ny sehatra.' }) : currentSection;
 
   function renderDashboardPage() {
     return (
@@ -364,7 +379,7 @@ function AdminDashboard() {
         <section className="admin-hero">
           <div className="admin-hero-copy">
             <span className="admin-hero-kicker"><ShieldCheck size={15} /> Administration</span>
-            <h1>Tableau de bord Admin</h1>
+            <h1>{mg ? 'Tabilao fitantanana' : 'Tableau de bord Admin'}</h1>
             <p>Gérez la plateforme et améliorez l’inclusion pour tous.</p>
             <button className="button admin-hero-button" onClick={() => openSection('reports')} type="button">
               Voir les statistiques <ArrowRight size={16} />
@@ -768,13 +783,14 @@ function AdminDashboard() {
   return (
     <div className="app-shell admin-shell">
       <a className="skip-link" href="#admin-main">Aller au contenu principal</a>
-      <aside ref={menuRef} id="app-navigation" className={`sidebar admin-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label="Navigation principale">
+      <aside ref={menuRef} id="app-navigation" className={`sidebar admin-sidebar ${isMenuOpen ? 'sidebar-open' : ''}`} aria-label={mg ? 'Fikarohana lehibe' : 'Navigation principale'}>
         <button className="brand admin-brand-button" onClick={() => openSection('dashboard')} type="button" aria-label="Ouvrier, accueil">
           <span className="brand-mark"><HeartHandshake size={25} strokeWidth={2.2} /></span>
           <span>Ouvrier<span className="brand-period">.</span><small>Ensemble, sans limite</small></span>
         </button>
-        <nav className="nav-list" aria-label="Menu d’administration">
+        <nav className="nav-list" aria-label={mg ? 'Menu fitantanana' : 'Menu d’administration'}>
           {adminNavigation.map(({ id, label, Icon }) => {
+            const navLabel = mg ? ({ dashboard: 'Tabilao', users: 'Mpampiasa', professionals: 'Matihanina', requests: 'Fangatahana', invitations: 'Fanasana', messages: 'Hafatra', planning: 'Fandaharam-potoana', services: 'Tolotra', reports: 'Tatitra', settings: 'Fikirana' }[id] ?? label) : label;
             const badgeCount = {
               users: totalClients,
               professionals: pendingWorkers,
@@ -791,13 +807,13 @@ function AdminDashboard() {
                 type="button"
               >
                 <Icon size={19} aria-hidden="true" />
-                <span>{label}</span>
+                <span>{navLabel}</span>
                 {badgeCount > 0 && <span className="nav-badge">{badgeCount}</span>}
               </button>
             );
           })}
           <button className="nav-item admin-logout-nav" onClick={handleSignOut} type="button">
-            <LogOut size={19} aria-hidden="true" /><span>Déconnexion</span>
+            <LogOut size={19} aria-hidden="true" /><span>{mg ? 'Hivoaka' : 'Déconnexion'}</span>
           </button>
         </nav>
         <div className="admin-sidebar-promo">
@@ -857,8 +873,8 @@ function AdminDashboard() {
               <header className="admin-section-header">
                 <div>
                   <span className="admin-widget-kicker">ESPACE ADMINISTRATION</span>
-                  <h1>{currentSection.title}</h1>
-                  <p>{currentSection.description}</p>
+                  <h1>{displayedSection.title}</h1>
+                  <p>{displayedSection.description}</p>
                 </div>
                 <button className="admin-outline-button" disabled={isLoading} onClick={loadDashboard} type="button">
                   <RefreshCw size={16} />Actualiser
