@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { API_BASE_URL } from '../services/api.js';
 
 export function useSocket(userId) {
   const [socket, setSocket] = useState(null);
@@ -12,7 +13,7 @@ export function useSocket(userId) {
       return;
     }
 
-    const connection = io({
+    const connection = io(API_BASE_URL || window.location.origin, {
       path: '/api/socket.io',
       withCredentials: true,
       transports: ['websocket'],
