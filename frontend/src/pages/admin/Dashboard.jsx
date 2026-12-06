@@ -184,7 +184,7 @@ function AdminDashboard() {
   async function handleSignOut() {
     try {
       await signOut();
-      navigate('/login', { replace: true });
+      navigate('/', { replace: true });
     } catch (requestError) {
       setError(requestError.message);
     }

@@ -24,7 +24,7 @@ Le frontend est disponible sur `http://localhost:5173`.
 - API backend : `http://localhost:3000`
 - Vérification de l’API : `http://localhost:3000/api/health`
 
-Le sélecteur en haut de chaque espace permet de passer entre les portails client, administration et ouvrier. En développement, le frontend relaie automatiquement les requêtes `/api` vers le serveur Express. Le statut de l’API est visible dans les portails.
+La racine du site présente une page d’accueil publique. Les écrans de connexion et d’inscription ne sont pas proposés ; les portails client, administration et ouvrier restent protégés par authentification. Le sélecteur en haut de chaque espace permet de passer entre les portails. En développement, le frontend relaie automatiquement les requêtes `/api` vers le serveur Express. Le statut de l’API est visible dans les portails.
 
 Le schéma PostgreSQL initial se trouve dans `database/schema.sql`. Créez une base `ouvrier`, puis appliquez le schéma avec votre outil PostgreSQL avant d’ajouter les fonctionnalités qui nécessitent les données.
 
@@ -43,3 +43,5 @@ L'application Capacitor embarque le frontend React/Sass dans une WebView. Config
 - `documentation/` — cahier des charges et documentation technique
 
 Le backend Express expose l’authentification, les profils professionnels, les demandes, les invitations et les conversations, avec les données stockées dans PostgreSQL via `DATABASE_URL`. Au démarrage de production (`npm start`), les migrations en attente sont appliquées avant le lancement de l’API. Configurez notamment `JWT_SECRET`, `CLIENT_ORIGIN` et `DATABASE_URL`. Les routes API protégées vérifient la session et le rôle ; les protections des pages frontend complètent cette vérification sans la remplacer. Certaines pages et actions restent des démonstrations ou des espaces en cours de développement.
+
+En production, le frontend utilise `https://tohana.onrender.com` comme URL d’API par défaut. Si le backend est déployé ailleurs, définissez `VITE_API_BASE_URL` dans l’environnement de build du frontend avec l’origine du backend (sans suffixe `/api`). Vérifiez que cette URL répond à `/api/health`.

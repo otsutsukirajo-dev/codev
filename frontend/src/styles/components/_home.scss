@@ -1,0 +1,146 @@
+.public-home {
+  min-height: 100vh;
+  padding: 0 clamp(1.25rem, 6vw, 6rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgb(120 173 144 / 14%), transparent 34rem),
+    #f7f8f6;
+  color: #242923;
+}
+
+.public-home-header {
+  display: flex;
+  align-items: center;
+  max-width: 1180px;
+  height: 88px;
+  margin: 0 auto;
+  border-bottom: 1px solid #e9ebe7;
+}
+
+.public-home-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: inherit;
+  text-decoration: none;
+
+  strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  strong > span {
+    color: #78ad90;
+  }
+}
+
+.public-home-brand-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #2f6d54;
+  color: #fff;
+}
+
+.public-home-content {
+  display: grid;
+  gap: clamp(3rem, 8vw, 6.5rem);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(4rem, 10vh, 7.5rem) 0 5rem;
+}
+
+.public-home-intro {
+  max-width: 760px;
+
+  h1 {
+    margin: 1.25rem 0 1rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.08;
+  }
+
+  h1 em {
+    color: #2f6d54;
+    font-style: normal;
+  }
+
+  p {
+    max-width: 590px;
+    margin: 0;
+    color: #687168;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    line-height: 1.75;
+  }
+}
+
+.public-home-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #2f6d54;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.public-home-services {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.public-home-service {
+  min-height: 190px;
+  padding: 1.5rem;
+  border: 1px solid #e6eae4;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 82%);
+
+  > span {
+    color: #78ad90;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  h2 {
+    margin: 1.5rem 0 0.5rem;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+    color: #687168;
+    line-height: 1.6;
+  }
+}
+
+.public-home-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid #e9ebe7;
+  color: #818780;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .public-home-content {
+    padding-top: 4rem;
+  }
+
+  .public-home-services {
+    grid-template-columns: 1fr;
+  }
+
+  .public-home-service {
+    min-height: auto;
+  }
+}

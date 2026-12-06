@@ -4,7 +4,7 @@ import { useAuthContext } from '../contexts/AuthContext.jsx';
 
 export default function RoleRoute({ allowedRoles, children }) {
   const { user } = useAuthContext();
-  const fallback = user?.role ? `/${user.role}` : '/login';
+  const fallback = user?.role ? `/${user.role}` : '/';
 
   // L'administrateur peut accéder à tous les portails (client, admin, worker)
   const isAdmin = user?.role === 'admin';
