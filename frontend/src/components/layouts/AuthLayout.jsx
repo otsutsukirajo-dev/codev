@@ -4,10 +4,10 @@ import { HeartHandshake, ShieldCheck } from 'lucide-react';
 export default function AuthLayout({ children }) {
   return (
     <main className="auth-page auth-shell">
-      <section className="auth-showcase" aria-label="La plateforme Ouvrier">
-        <Link className="auth-showcase-brand" to="/login" aria-label="Ouvrier, accueil">
+      <section className="auth-showcase" aria-label="La plateforme Tohana">
+        <Link className="auth-showcase-brand" to="/login" aria-label="Tohana, accueil">
           <span><HeartHandshake size={25} strokeWidth={2.2} /></span>
-          <strong>Ouvrier<span>.</span></strong>
+          <strong>Tohana<span>.</span></strong>
         </Link>
         <div className="auth-showcase-content">
           <span className="auth-showcase-kicker"><ShieldCheck size={15} /> UNE PLATEFORME INCLUSIVE</span>
@@ -33,7 +33,7 @@ export default function AuthLayout({ children }) {
       <section className="auth-panel" aria-label="Espace d’authentification">
         <div className="auth-card">
           <Link className="auth-mobile-brand" to="/login">
-            <span><HeartHandshake size={22} /></span> Ouvrier<span className="auth-brand-dot">.</span>
+            <span><HeartHandshake size={22} /></span> Tohana<span className="auth-brand-dot">.</span>
           </Link>
           {children}
         </div>

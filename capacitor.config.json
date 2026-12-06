@@ -1,6 +1,6 @@
 {
   "appId": "com.ouvrier.handicapassistance",
-  "appName": "Ouvrier",
+  "appName": "Tohana",
   "webDir": "frontend/dist",
   "server": {
     "androidScheme": "http"

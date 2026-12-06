@@ -1,4 +1,4 @@
-# Handicap Assistance — plateforme d’assistance
+# Tohana — plateforme d’assistance
 
 Base de projet pour une plateforme d’assistance accessible reliant des clients à des professionnels du transport adapté, de l’accompagnement et de l’interprétation.
 
