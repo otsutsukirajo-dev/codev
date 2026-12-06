@@ -1,6 +1,5 @@
 import { environment } from '../config/environment.js';
 import { login, registerClient } from '../services/auth.service.js';
-import { findAuthenticatedUser } from '../services/user.service.js';
 import { sendData } from '../utils/apiResponse.js';
 import { validateLogin, validateRegistration } from '../validations/auth.validation.js';
 
@@ -32,9 +31,22 @@ export async function signIn(request, response) {
   return sendData(response, result.user);
 }
 
+export async function nativeRegister(request, response) {
+  const credentials = validateRegistration(request.body);
+  const result = await registerClient(credentials);
+  response.set('Cache-Control', 'no-store');
+  return sendData(response, result, 201);
+}
+
+export async function nativeSignIn(request, response) {
+  const credentials = validateLogin(request.body);
+  const result = await login(credentials);
+  response.set('Cache-Control', 'no-store');
+  return sendData(response, result);
+}
+
 export async function currentUser(request, response) {
-  const user = await findAuthenticatedUser(request.cookies?.[environment.authCookieName]);
-  return sendData(response, user);
+  return sendData(response, request.user);
 }
 
 export function signOut(_request, response) {
